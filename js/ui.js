@@ -270,7 +270,7 @@ class CourseUI {
         <!-- Etapa 0: Diagnóstico Inicial -->
         <div class="nav-module-divider">
           <span>Diagnóstico Inicial</span>
-          ${user.progress.preTest.completed ? `<span style="color:var(--brand-secondary); font-weight:700; display:flex; align-items:center; gap:0.25rem;">${SVG_ICONS.check(12, 'var(--brand-secondary)')} Salvo</span>` : ''}
+          ${user.progress.preTest.completed ? `<span style="color:var(--brand-secondary); font-weight:700; display:flex; align-items:center; gap:0.25rem;">${SVG_ICONS.check(12, 'var(--brand-secondary)')}</span>` : ''}
         </div>
 
         <div class="nav-item ${currentSubId === 'pretest' ? 'active' : ''} ${user.progress.preTest.completed ? 'completed' : ''}" onclick="courseUI.navigateTo('pretest')">
