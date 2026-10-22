@@ -22,12 +22,18 @@
 
   <!-- Cabeçalho Principal RastreiaTEA -->
   <header class="app-header" role="banner">
-    <div class="header-brand-wrap" onclick="courseUI.navigateTo('welcome')" title="Página Inicial - RastreiaTEA">
-      <div class="brand-symbol">
-        <div class="symbol-box">TEA</div>
-        <div class="brand-titles">
-          <div class="title-main">Rastreia<span>TEA</span></div>
-          <div class="title-sub">Vigilância do Desenvolvimento & Rastreio Precoce</div>
+    <div class="header-left-group">
+      <button class="mobile-menu-toggle-btn" id="mobile-menu-toggle-btn" onclick="courseUI.toggleMobileSidebar()" aria-label="Abrir Menu de Aulas" title="Menu de Aulas">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+
+      <div class="header-brand-wrap" onclick="courseUI.navigateTo('welcome')" title="Página Inicial - RastreiaTEA">
+        <div class="brand-symbol">
+          <div class="symbol-box">TEA</div>
+          <div class="brand-titles">
+            <div class="title-main">Rastreia<span>TEA</span></div>
+            <div class="title-sub">Vigilância do Desenvolvimento & Rastreio Precoce</div>
+          </div>
         </div>
       </div>
     </div>
@@ -59,6 +65,9 @@
   <!-- Container Principal (Menu do Curso + Conteúdo) -->
   <div class="app-container">
     
+    <!-- Backdrop para o Drawer do Menu no Mobile -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="courseUI.closeMobileSidebar()"></div>
+
     <!-- Menu Lateral da Trilha de Aprendizagem -->
     <aside class="app-sidebar" id="app-sidebar" role="navigation" aria-label="Menu do Curso">
       <nav id="sidebar-nav-container">

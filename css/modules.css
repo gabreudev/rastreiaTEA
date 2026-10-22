@@ -413,17 +413,139 @@
 }
 
 @media (max-width: 800px) {
+  .subtopic-academic-header {
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .subtopic-title-h1 {
+    font-size: clamp(1.3rem, 4.5vw, 1.75rem);
+    word-break: break-word;
+  }
+
+  .subtopic-objective {
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .academic-section {
+    margin: 1.75rem 0;
+  }
+
+  .academic-section h3 {
+    font-size: 1.15rem;
+  }
+
+  .academic-section p {
+    text-align: left;
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  /* Tabelas com rolagem horizontal suave no celular */
+  .table-content {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: normal;
+  }
+
+  .table-content th,
+  .table-content td {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.82rem;
+  }
+
+  /* Diagrama dos Domínios */
+  .diagram-scientific-card {
+    padding: 1rem;
+  }
+
   .diagram-split-layout {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
+
+  .diagram-figure-box {
+    padding: 0.5rem;
+  }
+
+  /* Marcos por Faixa Etária: Abas deslizáveis por toque */
+  .milestone-browser-card {
+    padding: 1rem;
+  }
+
+  .age-tabs-container {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.65rem;
+    margin-bottom: 1.25rem;
+    scrollbar-width: thin;
+    flex-wrap: nowrap;
+  }
+
+  .age-tab-btn {
+    flex-shrink: 0;
+    min-height: 38px;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.82rem;
+  }
+
   .milestone-detail-view {
     grid-template-columns: 1fr;
+    gap: 1rem;
   }
+
+  .milestone-column {
+    padding: 1rem;
+  }
+
+  /* Caso Clínico */
+  .clinical-case-header {
+    padding: 1rem;
+  }
+
+  .clinical-case-header h4 {
+    font-size: 1.05rem;
+  }
+
+  .clinical-case-body {
+    padding: 1rem;
+  }
+
+  .case-photo-container img {
+    max-height: 240px;
+  }
+
+  .interview-checklist {
+    padding: 0.85rem;
+  }
+
+  .interview-item {
+    padding: 0.65rem 0.75rem;
+  }
+
+  .interview-text {
+    font-size: 0.84rem;
+  }
+
+  /* Linha do Tempo Puericultura */
   .timeline-row {
     grid-template-columns: 1fr;
   }
+
   .timeline-col-age {
     border-right: none;
     border-bottom: 1px solid var(--border-color);
+    padding: 0.75rem 1rem;
+  }
+
+  .timeline-col-focus {
+    padding: 0.85rem 1rem;
+    font-size: 0.85rem;
   }
 }
+

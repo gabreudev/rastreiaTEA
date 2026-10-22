@@ -13,6 +13,8 @@ class CourseUI {
     this.headerUserPanel = document.getElementById("header-user-panel");
     this.ribbonProgressFill = document.getElementById("ribbon-progress-fill");
     this.ribbonProgressPct = document.getElementById("ribbon-progress-pct");
+    this.mobileToggleBtn = document.getElementById("mobile-menu-toggle-btn");
+    this.sidebarBackdrop = document.getElementById("sidebar-backdrop");
   }
 
   init() {
@@ -23,12 +25,36 @@ class CourseUI {
     this.headerUserPanel = document.getElementById("header-user-panel");
     this.ribbonProgressFill = document.getElementById("ribbon-progress-fill");
     this.ribbonProgressPct = document.getElementById("ribbon-progress-pct");
+    this.mobileToggleBtn = document.getElementById("mobile-menu-toggle-btn");
+    this.sidebarBackdrop = document.getElementById("sidebar-backdrop");
 
     if (!window.authAndCourseState.isLoggedIn()) {
       this.renderLoginScreen();
     } else {
       this.renderApp();
     }
+  }
+
+  toggleMobileSidebar() {
+    if (!this.appSidebar) return;
+    const isOpen = this.appSidebar.classList.contains("mobile-open");
+    if (isOpen) {
+      this.closeMobileSidebar();
+    } else {
+      this.openMobileSidebar();
+    }
+  }
+
+  openMobileSidebar() {
+    if (this.appSidebar) this.appSidebar.classList.add("mobile-open");
+    if (this.sidebarBackdrop) this.sidebarBackdrop.classList.add("active");
+    document.body.classList.add("sidebar-drawer-active");
+  }
+
+  closeMobileSidebar() {
+    if (this.appSidebar) this.appSidebar.classList.remove("mobile-open");
+    if (this.sidebarBackdrop) this.sidebarBackdrop.classList.remove("active");
+    document.body.classList.remove("sidebar-drawer-active");
   }
 
   renderApp() {
@@ -38,8 +64,9 @@ class CourseUI {
       return;
     }
 
-    if (this.appSidebar) this.appSidebar.style.display = "flex";
-    if (this.courseRibbon) this.courseRibbon.style.display = "flex";
+    if (this.appSidebar) this.appSidebar.style.display = "";
+    if (this.courseRibbon) this.courseRibbon.style.display = "";
+    if (this.mobileToggleBtn) this.mobileToggleBtn.style.display = "";
 
     this.updateHeaderUser();
     this.updateCourseRibbon();
@@ -80,9 +107,11 @@ class CourseUI {
   renderLoginScreen(activeTab = "login") {
     if (this.appSidebar) this.appSidebar.style.display = "none";
     if (this.courseRibbon) this.courseRibbon.style.display = "none";
+    if (this.mobileToggleBtn) this.mobileToggleBtn.style.display = "none";
+    this.closeMobileSidebar();
     if (this.headerUserPanel) {
       this.headerUserPanel.innerHTML = `
-        <span style="font-size:0.8rem; color:var(--gray-600); font-weight:600;">
+        <span class="auth-header-tag" style="font-size:0.8rem; color:var(--gray-600); font-weight:600;">
           Plataforma de Capacitação
         </span>
       `;
@@ -236,8 +265,21 @@ class CourseUI {
 
     let html = `
       <div class="sidebar-header-box">
-        <div class="sidebar-heading">Menu do Curso</div>
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <div class="sidebar-heading">Menu do Curso</div>
+          <button class="sidebar-mobile-close-btn" onclick="courseUI.closeMobileSidebar()" aria-label="Fechar Menu" title="Fechar Menu">
+            ${SVG_ICONS.cross(16, 'var(--gray-600)')}
+          </button>
+        </div>
         <div class="sidebar-subheading">Trilha Pedagógica RastreiaTEA</div>
+      </div>
+
+      <div class="sidebar-user-box" onclick="courseUI.openUserDetailsModal()" title="Ver dados do usuário">
+        <div class="user-initials-badge">${user.avatarInitials}</div>
+        <div class="sidebar-user-info">
+          <span class="user-name">${user.name}</span>
+          <span class="user-email">${user.email}</span>
+        </div>
       </div>
 
       <div class="sidebar-nav-list">
@@ -313,8 +355,13 @@ class CourseUI {
           </div>
           <div style="font-size:0.7rem; color:var(--gray-500);">Comparativo Antes vs Depois</div>
         </div>
-      </div>
-    `;
+        <div class="sidebar-logout-container" style="margin-top:1.5rem; padding:0.75rem 0.5rem 0.5rem 0.5rem; border-top:1px solid var(--border-color);">
+          <button class="btn-logout" onclick="courseUI.handleLogout()" style="width:100%; justify-content:center; padding:0.6rem; font-size:0.85rem;">
+            ${SVG_ICONS.logOut(14)}
+            <span style="display:inline !important;">Sair da Plataforma</span>
+          </button>
+        </div>
+      `;
 
     html += `</div>`;
     this.sidebarNav.innerHTML = html;
@@ -322,6 +369,7 @@ class CourseUI {
 
   // Navegação
   navigateTo(viewId) {
+    this.closeMobileSidebar();
     const user = window.authAndCourseState.getCurrentUser();
     if (!user) return;
 
@@ -405,7 +453,7 @@ class CourseUI {
           </p>
         </div>
 
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2.5rem; padding:1.5rem; background:#ffffff; border:1px solid var(--border-color); border-radius:var(--border-radius-sm);">
+        <div class="action-callout-card">
           <div>
             <span style="font-size:0.85rem; color:var(--gray-600); display:block;">Primeira Etapa</span>
             <strong style="color:var(--brand-primary); font-size:1.05rem;">Questionário Diagnóstico Inicial</strong>
@@ -513,7 +561,7 @@ class CourseUI {
       });
 
       html += `
-          <div style="display:flex; justify-content:flex-end; margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border-color);">
+          <div class="quiz-action-bar" style="justify-content:flex-end;">
             <button class="btn-action btn-action-primary" onclick="courseUI.navigateTo('sub-1-1')" style="display:inline-flex; align-items:center; gap:0.5rem; font-size:0.95rem; padding:0.65rem 1.25rem;">
               <span>Continuar para o Subtópico 1.1: Importância dos Primeiros Anos</span>
               ${SVG_ICONS.arrowRight(14)}
@@ -551,7 +599,7 @@ class CourseUI {
       });
 
       html += `
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border-color); flex-wrap:wrap; gap:1rem;">
+          <div class="quiz-action-bar">
             <span style="font-size:0.8rem; color:var(--gray-500);">Todas as 5 questões são obrigatórias para o diagnóstico.</span>
             <button type="submit" class="btn-action btn-action-primary" style="display:flex; align-items:center; gap:0.5rem;">
               <span>Salvar Respostas e Iniciar Módulo I</span>
@@ -1279,7 +1327,7 @@ class CourseUI {
       `;
     } else {
       html += `
-        <form class="quiz-container" onsubmit="courseUI.handleModuleQuizSubmit(event)">
+        <form class="quiz-container" novalidate onsubmit="courseUI.handleModuleQuizSubmit(event)">
       `;
 
       quiz.questions.forEach((q) => {
@@ -1294,8 +1342,8 @@ class CourseUI {
 
         q.options.forEach((opt) => {
           html += `
-            <label class="option-label" onclick="courseUI.handleSelectOption(this)">
-              <input type="radio" name="${q.id}" value="${opt.value}" required style="display:none;">
+            <label class="option-label" onclick="courseUI.handleSelectOption(this, event)">
+              <input type="radio" name="${q.id}" value="${opt.value}" style="position:absolute; opacity:0; width:0; height:0; pointer-events:none;">
               <div class="radio-bullet"></div>
               <div class="option-content">${opt.label}</div>
             </label>
@@ -1306,7 +1354,7 @@ class CourseUI {
       });
 
       html += `
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border-color); flex-wrap:wrap; gap:1rem;">
+          <div class="quiz-action-bar">
             <span style="font-size:0.8rem; color:var(--gray-500);">Critério de aprovação: 70% de acertos.</span>
             <button type="submit" class="btn-action btn-action-primary" style="display:flex; align-items:center; gap:0.5rem;">
               <span>Enviar Questionário</span>
@@ -1327,9 +1375,27 @@ class CourseUI {
     const formData = new FormData(form);
     const answers = {};
 
+    let firstMissing = null;
     COURSE_DATA.module1Quiz.questions.forEach(q => {
-      answers[q.id] = formData.get(q.id);
+      const val = formData.get(q.id);
+      if (!val) {
+        if (!firstMissing) firstMissing = q;
+      } else {
+        answers[q.id] = val;
+      }
     });
+
+    if (firstMissing) {
+      this.showToast(`Por favor, responda à Afirmação ${firstMissing.number} antes de enviar.`, "warning");
+      const card = document.getElementById(`m1-q-${firstMissing.id}`);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.style.transition = "box-shadow 0.3s";
+        card.style.boxShadow = "0 0 0 3px var(--brand-accent)";
+        setTimeout(() => { if (card) card.style.boxShadow = "none"; }, 2500);
+      }
+      return;
+    }
 
     const res = window.authAndCourseState.submitModule1Quiz(answers);
     if (res.passed) {
@@ -1380,7 +1446,7 @@ class CourseUI {
       html += this.getEvolutionDashboardHtml();
     } else {
       html += `
-        <form class="quiz-container" onsubmit="courseUI.handlePostTestSubmit(event)">
+        <form class="quiz-container" novalidate onsubmit="courseUI.handlePostTestSubmit(event)">
       `;
 
       preTestData.questions.forEach((q) => {
@@ -1396,8 +1462,8 @@ class CourseUI {
 
         q.options.forEach((opt) => {
           html += `
-            <label class="option-label" onclick="courseUI.handleSelectOption(this)">
-              <input type="radio" name="${q.id}" value="${opt.value}" required style="display:none;">
+            <label class="option-label" onclick="courseUI.handleSelectOption(this, event)">
+              <input type="radio" name="${q.id}" value="${opt.value}" style="position:absolute; opacity:0; width:0; height:0; pointer-events:none;">
               <div class="radio-bullet"></div>
               <div class="option-content">${opt.label}</div>
             </label>
@@ -1408,7 +1474,7 @@ class CourseUI {
       });
 
       html += `
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border-color); flex-wrap:wrap; gap:1rem;">
+          <div class="quiz-action-bar">
             <span style="font-size:0.8rem; color:var(--gray-500);">Ao enviar, o comparativo e seu certificado serão exibidos.</span>
             <button type="submit" class="btn-action btn-action-primary" style="display:flex; align-items:center; gap:0.5rem;">
               <span>Concluir Pós-Teste e Ver Evolução</span>
@@ -1429,9 +1495,27 @@ class CourseUI {
     const formData = new FormData(form);
     const answers = {};
 
+    let firstMissing = null;
     COURSE_DATA.preTest.questions.forEach(q => {
-      answers[q.id] = formData.get(q.id);
+      const val = formData.get(q.id);
+      if (!val) {
+        if (!firstMissing) firstMissing = q;
+      } else {
+        answers[q.id] = val;
+      }
     });
+
+    if (firstMissing) {
+      this.showToast(`Por favor, responda à Questão ${firstMissing.number} antes de concluir o Pós-Teste.`, "warning");
+      const card = document.getElementById(`post-q-${firstMissing.id}`);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.style.transition = "box-shadow 0.3s";
+        card.style.boxShadow = "0 0 0 3px var(--brand-accent)";
+        setTimeout(() => { if (card) card.style.boxShadow = "none"; }, 2500);
+      }
+      return;
+    }
 
     const report = window.authAndCourseState.submitPostTest(answers);
     this.showToast(`Pós-teste concluído! Sua evolução foi de +${report.deltaPercent}%.`, "success");
@@ -1527,7 +1611,7 @@ class CourseUI {
           </div>
         </div>
 
-        <div style="display:flex; justify-content:center; gap:1rem; margin-top:2rem;">
+        <div class="cert-actions-row">
           <button class="btn-action btn-action-secondary" onclick="window.print()" style="display:inline-flex; align-items:center; gap:0.4rem;">
             ${SVG_ICONS.printer(14)}
             <span>Imprimir Certificado (PDF)</span>
