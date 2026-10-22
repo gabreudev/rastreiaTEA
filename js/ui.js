@@ -1,0 +1,1507 @@
+/**
+ * RastreiaTEA - Interface de Usuário
+ * Controle de Telas, Autenticação, Trilha Pedagógica e Avaliações
+ * Plataforma Independente RastreiaTEA (Ícones SVG, Sem Emojis)
+ */
+
+class CourseUI {
+  constructor() {
+    this.mainContainer = document.getElementById("main-content-area");
+    this.sidebarNav = document.getElementById("sidebar-nav-container");
+    this.appSidebar = document.getElementById("app-sidebar");
+    this.courseRibbon = document.getElementById("course-info-ribbon");
+    this.headerUserPanel = document.getElementById("header-user-panel");
+    this.ribbonProgressFill = document.getElementById("ribbon-progress-fill");
+    this.ribbonProgressPct = document.getElementById("ribbon-progress-pct");
+  }
+
+  init() {
+    this.mainContainer = document.getElementById("main-content-area");
+    this.sidebarNav = document.getElementById("sidebar-nav-container");
+    this.appSidebar = document.getElementById("app-sidebar");
+    this.courseRibbon = document.getElementById("course-info-ribbon");
+    this.headerUserPanel = document.getElementById("header-user-panel");
+    this.ribbonProgressFill = document.getElementById("ribbon-progress-fill");
+    this.ribbonProgressPct = document.getElementById("ribbon-progress-pct");
+
+    if (!window.authAndCourseState.isLoggedIn()) {
+      this.renderLoginScreen();
+    } else {
+      this.renderApp();
+    }
+  }
+
+  renderApp() {
+    const user = window.authAndCourseState.getCurrentUser();
+    if (!user) {
+      this.renderLoginScreen();
+      return;
+    }
+
+    if (this.appSidebar) this.appSidebar.style.display = "flex";
+    if (this.courseRibbon) this.courseRibbon.style.display = "flex";
+
+    this.updateHeaderUser();
+    this.updateCourseRibbon();
+    this.renderSidebar();
+
+    const currentSub = user.progress.currentSubtopicId || "welcome";
+    this.navigateTo(currentSub);
+  }
+
+  updateHeaderUser() {
+    const user = window.authAndCourseState.getCurrentUser();
+    if (!this.headerUserPanel || !user) return;
+
+    this.headerUserPanel.innerHTML = `
+      <div class="user-session-card" title="Dados do Usuário" onclick="courseUI.openUserDetailsModal()">
+        <div class="user-initials-badge">${user.avatarInitials}</div>
+        <div class="user-meta-info">
+          <span class="user-name-text">${user.name}</span>
+          <span class="user-role-text">${user.role}</span>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="courseUI.handleLogout()" title="Sair da plataforma">
+        ${SVG_ICONS.logOut(14)}
+        <span>Sair</span>
+      </button>
+    `;
+  }
+
+  updateCourseRibbon() {
+    const progress = window.authAndCourseState.getOverallProgress();
+    if (this.ribbonProgressFill) this.ribbonProgressFill.style.width = `${progress}%`;
+    if (this.ribbonProgressPct) this.ribbonProgressPct.textContent = `${progress}%`;
+  }
+
+  // --------------------------------------------------------------------------
+  // 1. Tela de Login e Cadastro
+  // --------------------------------------------------------------------------
+  renderLoginScreen(activeTab = "login") {
+    if (this.appSidebar) this.appSidebar.style.display = "none";
+    if (this.courseRibbon) this.courseRibbon.style.display = "none";
+    if (this.headerUserPanel) {
+      this.headerUserPanel.innerHTML = `
+        <span style="font-size:0.8rem; color:var(--gray-600); font-weight:600;">
+          Plataforma de Capacitação
+        </span>
+      `;
+    }
+
+    this.mainContainer.innerHTML = `
+      <div class="auth-overlay-container">
+        <div class="auth-card">
+          <div class="auth-card-header">
+            <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:#93c5fd; font-weight:700; margin-bottom:0.25rem;">
+              Plataforma RastreiaTEA
+            </div>
+            <h2 class="auth-header-title">Acesso ao Curso RastreiaTEA</h2>
+            <p class="auth-header-subtitle">Vigilância do Desenvolvimento Infantil e Rastreio do TEA na APS</p>
+          </div>
+
+          <div class="auth-nav-tabs">
+            <button class="auth-tab-btn ${activeTab === 'login' ? 'active' : ''}" onclick="courseUI.renderLoginScreen('login')">
+              Entrar na Conta
+            </button>
+            <button class="auth-tab-btn ${activeTab === 'register' ? 'active' : ''}" onclick="courseUI.renderLoginScreen('register')">
+              Criar Nova Conta
+            </button>
+          </div>
+
+          <div class="auth-form-body">
+            ${activeTab === 'login' ? this.getLoginFormHtml() : this.getRegisterFormHtml()}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  getLoginFormHtml() {
+    return `
+      <form onsubmit="courseUI.handleLoginSubmit(event)">
+        <div class="form-group">
+          <label class="form-label" for="auth-identifier">E-mail ou Usuário:</label>
+          <input type="text" id="auth-identifier" class="form-input" placeholder="Ex: juliana@rastreiatea.com" required value="juliana@rastreiatea.com">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="auth-password">Senha:</label>
+          <input type="password" id="auth-password" class="form-input" placeholder="Digite sua senha" required value="123">
+        </div>
+
+        <button type="submit" class="btn-action btn-action-primary" style="width:100%; padding:0.75rem; font-size:0.95rem; margin-top:0.5rem; display:flex; align-items:center; justify-content:center; gap:0.5rem;">
+          <span>Entrar no Curso</span>
+          ${SVG_ICONS.arrowRight(14)}
+        </button>
+      </form>
+
+      <div class="demo-credentials-box">
+        <strong>Acesso Rápido para Demonstração:</strong>
+        <div class="demo-btn-row">
+          <button type="button" class="demo-account-chip" onclick="courseUI.handleQuickLogin('juliana@rastreiatea.com')">
+            ${SVG_ICONS.user(12)} Juliana Mendes (Enfermeira)
+          </button>
+          <button type="button" class="demo-account-chip" onclick="courseUI.handleQuickLogin('carlos@rastreiatea.com')">
+            ${SVG_ICONS.user(12)} Dr. Carlos Fagundes (Médico)
+          </button>
+        </div>
+        <div style="font-size:0.72rem; color:var(--gray-500); margin-top:0.4rem;">
+          Cada usuário possui seu próprio progresso, respostas do questionário inicial e tentativas salvas individualmente.
+        </div>
+      </div>
+    `;
+  }
+
+  getRegisterFormHtml() {
+    return `
+      <form onsubmit="courseUI.handleRegisterSubmit(event)">
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Nome Completo:</label>
+          <input type="text" id="reg-name" class="form-input" placeholder="Ex: Maria Clara dos Santos" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-email">E-mail:</label>
+          <input type="email" id="reg-email" class="form-input" placeholder="seuemail@exemplo.com" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-role">Profissão / Área de Atuação:</label>
+          <select id="reg-role" class="form-input" required>
+            <option value="Enfermeiro(a)">Enfermeiro(a)</option>
+            <option value="Médico(a)">Médico(a)</option>
+            <option value="Pediatra">Pediatra</option>
+            <option value="Psicólogo(a)">Psicólogo(a)</option>
+            <option value="Fonoaudiólogo(a)">Fonoaudiólogo(a)</option>
+            <option value="Terapeuta Ocupacional">Terapeuta Ocupacional</option>
+            <option value="Educador(a) / Cuidador(a)">Educador(a) / Cuidador(a)</option>
+            <option value="Estudante">Estudante</option>
+            <option value="Outro Profissional de Saúde">Outro Profissional de Saúde</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Senha de Acesso:</label>
+          <input type="password" id="reg-password" class="form-input" placeholder="Crie uma senha" required value="123">
+        </div>
+
+        <button type="submit" class="btn-action btn-action-primary" style="width:100%; padding:0.75rem; font-size:0.95rem; margin-top:0.5rem; display:flex; align-items:center; justify-content:center; gap:0.5rem;">
+          <span>Criar Conta e Acessar</span>
+          ${SVG_ICONS.arrowRight(14)}
+        </button>
+      </form>
+    `;
+  }
+
+  handleLoginSubmit(e) {
+    e.preventDefault();
+    const id = document.getElementById("auth-identifier").value;
+    const pass = document.getElementById("auth-password").value;
+
+    const res = window.authAndCourseState.login(id, pass);
+    if (res.success) {
+      this.showToast(`Autenticado com sucesso como ${res.user.name}.`, "success");
+      this.renderApp();
+    } else {
+      this.showToast(res.message, "warning");
+    }
+  }
+
+  handleQuickLogin(email) {
+    const res = window.authAndCourseState.login(email, "123");
+    if (res.success) {
+      this.showToast(`Sessão iniciada como ${res.user.name}.`, "success");
+      this.renderApp();
+    }
+  }
+
+  handleRegisterSubmit(e) {
+    e.preventDefault();
+    const data = {
+      name: document.getElementById("reg-name").value,
+      email: document.getElementById("reg-email").value,
+      role: document.getElementById("reg-role").value,
+      password: document.getElementById("reg-password") ? document.getElementById("reg-password").value : "123"
+    };
+
+    const res = window.authAndCourseState.register(data);
+    if (res.success) {
+      this.showToast(`Cadastro realizado com sucesso! Bem-vindo(a), ${res.user.name}.`, "success");
+      this.renderApp();
+    } else {
+      this.showToast(res.message, "warning");
+    }
+  }
+
+  handleLogout() {
+    window.authAndCourseState.logout();
+    this.showToast("Sessão encerrada.", "info");
+    this.renderLoginScreen();
+  }
+
+  // --------------------------------------------------------------------------
+  // 2. Navegação Lateral (Trilha de Aprendizagem)
+  // --------------------------------------------------------------------------
+  renderSidebar() {
+    if (!this.sidebarNav) return;
+    const user = window.authAndCourseState.getCurrentUser();
+    if (!user) return;
+
+    const mod1 = COURSE_DATA.modules[0];
+    const currentSubId = user.progress.currentSubtopicId;
+
+    let html = `
+      <div class="sidebar-header-box">
+        <div class="sidebar-heading">Menu do Curso</div>
+        <div class="sidebar-subheading">Trilha Pedagógica RastreiaTEA</div>
+      </div>
+
+      <div class="sidebar-nav-list">
+        <!-- Apresentação do Curso -->
+        <div class="nav-item ${currentSubId === 'welcome' ? 'active' : ''}" onclick="courseUI.navigateTo('welcome')">
+          <div class="nav-item-index">${SVG_ICONS.book(13)}</div>
+          <div class="nav-item-body">
+            <div class="nav-item-label">
+              <span>Apresentação do Curso</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Etapa 0: Diagnóstico Inicial -->
+        <div class="nav-module-divider">
+          <span>Diagnóstico Inicial</span>
+          ${user.progress.preTest.completed ? `<span style="color:var(--brand-secondary); font-weight:700; display:flex; align-items:center; gap:0.25rem;">${SVG_ICONS.check(12, 'var(--brand-secondary)')} Salvo</span>` : ''}
+        </div>
+
+        <div class="nav-item ${currentSubId === 'pretest' ? 'active' : ''} ${user.progress.preTest.completed ? 'completed' : ''}" onclick="courseUI.navigateTo('pretest')">
+          <div class="nav-item-index">${user.progress.preTest.completed ? SVG_ICONS.check(13, 'var(--white)') : '1'}</div>
+          <div class="nav-item-body">
+            <div class="nav-item-label">
+              <span>Questionário Diagnóstico</span>
+            </div>
+            <div style="font-size:0.7rem; color:var(--gray-500);">
+              ${user.progress.preTest.completed ? '5 questões (Registrado)' : '5 questões (Pré-teste)'}
+            </div>
+          </div>
+        </div>
+
+        <!-- Módulo 1 -->
+        <div class="nav-module-divider">
+          <span>${mod1.title.split(':')[0]}</span>
+        </div>
+    `;
+
+    mod1.subtopics.forEach((sub, idx) => {
+      const subState = user.progress.subtopics[sub.id] || { unlocked: false, completed: false };
+      const isActive = currentSubId === sub.id;
+      const isLocked = !user.progress.preTest.completed && sub.id !== 'sub-1-1' ? true : !subState.unlocked && idx > 0;
+
+      let videoBadge = '';
+      if (sub.hasVideo && sub.videoIds) {
+        const allWatched = sub.videoIds.every(vid => window.authAndCourseState.isVideoOpened(vid));
+        if (allWatched) {
+          videoBadge = `<span class="nav-item-badge badge-video-watched" style="display:inline-flex; align-items:center; gap:0.2rem;">${SVG_ICONS.check(10, '#166534')} Vídeo Visto</span>`;
+        } else {
+          videoBadge = `<span class="nav-item-badge badge-video-obligatory" style="display:inline-flex; align-items:center; gap:0.2rem;">${SVG_ICONS.video(10, '#92400e')} Vídeo Obrigatório</span>`;
+        }
+      }
+
+      html += `
+        <div class="nav-item ${isActive ? 'active' : ''} ${subState.completed ? 'completed' : ''} ${isLocked ? 'locked' : ''}"
+             onclick="${isLocked ? `courseUI.showToast('Conclua os subtópicos anteriores para desbloquear.', 'warning')` : `courseUI.navigateTo('${sub.id}')`}">
+          <div class="nav-item-index">${subState.completed ? SVG_ICONS.check(13, 'var(--white)') : isLocked ? SVG_ICONS.lock(11) : (idx + 1)}</div>
+          <div class="nav-item-body">
+            <div class="nav-item-label">
+              <span>${sub.title}</span>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-top:0.15rem;">
+              <span style="font-size:0.68rem; color:var(--gray-500); display:inline-flex; align-items:center; gap:0.25rem;">${SVG_ICONS.clock(11)} ${sub.duration}</span>
+              ${videoBadge}
+            </div>
+          </div>
+        </div>
+      `;
+    });
+
+    // Pós-teste & Certificação
+    const postTestUnlocked = user.progress.module1Quiz.passed;
+    html += `
+      <div class="nav-module-divider">
+        <span>Avaliação Final</span>
+        ${user.progress.postTest.completed ? `<span style="color:var(--brand-secondary); font-weight:700; display:flex; align-items:center; gap:0.25rem;">${SVG_ICONS.check(12, 'var(--brand-secondary)')} Concluído</span>` : ''}
+      </div>
+
+      <div class="nav-item ${currentSubId === 'posttest' ? 'active' : ''} ${user.progress.postTest.completed ? 'completed' : ''} ${!postTestUnlocked ? 'locked' : ''}"
+           onclick="${!postTestUnlocked ? `courseUI.showToast('Necessário obter 70% no Módulo 1 para desbloquear o Pós-Teste.', 'warning')` : `courseUI.navigateTo('posttest')`}">
+        <div class="nav-item-index">${user.progress.postTest.completed ? SVG_ICONS.check(13, 'var(--white)') : !postTestUnlocked ? SVG_ICONS.lock(11) : SVG_ICONS.award(13)}</div>
+        <div class="nav-item-body">
+          <div class="nav-item-label">
+            <span>Pós-Teste & Evolução do Aluno</span>
+          </div>
+          <div style="font-size:0.7rem; color:var(--gray-500);">Comparativo Antes vs Depois</div>
+        </div>
+      </div>
+    `;
+
+    html += `</div>`;
+    this.sidebarNav.innerHTML = html;
+  }
+
+  // Navegação
+  navigateTo(viewId) {
+    const user = window.authAndCourseState.getCurrentUser();
+    if (!user) return;
+
+    user.progress.currentSubtopicId = viewId;
+    window.authAndCourseState.saveProgress();
+
+    this.renderSidebar();
+    if (typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    if (viewId === "welcome") {
+      this.renderWelcome();
+    } else if (viewId === "pretest") {
+      this.renderPreTest();
+    } else if (viewId === "posttest") {
+      this.renderPostTest();
+    } else if (viewId === "sub-1-6") {
+      this.renderModule1Quiz();
+    } else {
+      this.renderSubtopicContent(viewId);
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 3. Apresentação do Curso RastreiaTEA
+  // --------------------------------------------------------------------------
+  renderWelcome() {
+    const user = window.authAndCourseState.getCurrentUser();
+    const preTestDone = user.progress.preTest.completed;
+
+    this.mainContainer.innerHTML = `
+      <div class="content-box-max">
+        <div class="subtopic-academic-header">
+          <div class="subtopic-breadcrumb">
+            <span>RastreiaTEA</span> / <span>Apresentação</span>
+          </div>
+          <h1 class="subtopic-title-h1">RastreiaTEA: Vigilância do Desenvolvimento Infantil na Atenção Primária</h1>
+          <p class="subtopic-objective">
+            Capacitação didática voltada para a qualificação profissional de médicos, enfermeiros e equipes de saúde no acompanhamento do neurodesenvolvimento e rastreio precoce do TEA.
+          </p>
+        </div>
+
+        <table class="table-content">
+          <thead>
+            <tr>
+              <th colspan="2">Informações Gerais do Curso</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="width:28%; font-weight:700; color:var(--brand-primary);">Público-Alvo:</td>
+              <td>Profissionais de Saúde, Médicos, Enfermeiros, Terapeutas e Educadores.</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--brand-primary);">Critério de Aprovação:</td>
+              <td>
+                Aproveitamento mínimo de <strong>70%</strong> no questionário avaliativo ao final do módulo.
+              </td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--brand-primary);">Metodologia Didática:</td>
+              <td>
+                Diagnóstico prévio sem exibição de erros, videoaulas integradas com abertura obrigatória, análise de casos cotidianos e pós-teste de evolução pedagógica.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="box-instrucional box-saiba-mais">
+          <div class="box-instrucional-header">
+            ${SVG_ICONS.info(16, 'var(--brand-primary)')}
+            <span>Como Funciona o Curso</span>
+          </div>
+          <p>
+            Olá, <strong>${user.name}</strong>! Seja bem-vindo(a) ao curso RastreiaTEA. Os anos iniciais da infância são determinantes para assegurar o pleno crescimento e desenvolvimento da criança, de modo a garantir que tenham uma vida mais saudável e todos os seus direitos assegurados.
+          </p>
+          <p style="margin-top:0.5rem;">
+            O curso inicia com um <strong>Questionário Diagnóstico</strong> para averiguar o saber-fazer inicial antes do acesso ao material didático. 
+            <strong>Suas respostas serão salvas na sua conta sem revelar erros ou acertos neste momento</strong>. Ao final de todos os módulos, você refará as questões no Pós-Teste para saber exatamente o quanto evoluiu!
+          </p>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2.5rem; padding:1.5rem; background:#ffffff; border:1px solid var(--border-color); border-radius:var(--border-radius-sm);">
+          <div>
+            <span style="font-size:0.85rem; color:var(--gray-600); display:block;">Primeira Etapa</span>
+            <strong style="color:var(--brand-primary); font-size:1.05rem;">Questionário Diagnóstico Inicial</strong>
+          </div>
+          <button class="btn-action btn-action-primary" onclick="courseUI.navigateTo('pretest')" style="display:flex; align-items:center; gap:0.5rem;">
+            <span>${preTestDone ? 'Verificar Status do Questionário' : 'Começar Questionário Diagnóstico'}</span>
+            ${SVG_ICONS.arrowRight(14)}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  // --------------------------------------------------------------------------
+  // 4. Questionário Diagnóstico Inicial (Pré-Teste)
+  // --------------------------------------------------------------------------
+  renderPreTest() {
+    const preTestData = COURSE_DATA.preTest;
+    const user = window.authAndCourseState.getCurrentUser();
+    const state = user.progress.preTest;
+
+    let html = `
+      <div class="content-box-max">
+        <div class="subtopic-academic-header">
+          <div class="subtopic-breadcrumb">
+            <span>RastreiaTEA</span> / <span>Diagnóstico Inicial</span>
+          </div>
+          <h1 class="subtopic-title-h1">${preTestData.title}</h1>
+          <p class="subtopic-objective">${preTestData.subtitle}</p>
+        </div>
+
+        <div class="box-instrucional box-atencao">
+          <div class="box-instrucional-header">
+            ${SVG_ICONS.alertTriangle(16, '#92400e')}
+            <span>Aviso sobre a Avaliação Diagnóstica</span>
+          </div>
+          <p>
+            As respostas a este questionário servem como parâmetro inicial para o seu perfil. 
+            <strong>Os erros e acertos não serão mostrados agora</strong>. Suas respostas serão guardadas em sua conta para que, ao final de todos os módulos, você possa refazer e saber exatamente o quanto evoluiu.
+          </p>
+        </div>
+    `;
+
+    if (state.completed) {
+      html += `
+        <div class="quiz-container" style="text-align:center; padding:3rem 2rem;">
+          <div style="width:54px; height:54px; border-radius:50%; background:var(--brand-success-light); color:#166534; display:flex; align-items:center; justify-content:center; margin:0 auto 1.25rem auto;">
+            ${SVG_ICONS.checkCircle(32, '#166534')}
+          </div>
+          <h3 style="font-size:1.4rem; color:var(--brand-primary-dark); font-weight:800;">Questionário Diagnóstico Concluído e Salvo!</h3>
+          <p style="font-size:0.95rem; color:var(--gray-600); max-width:600px; margin:0.75rem auto 1.75rem auto; line-height:1.6;">
+            Suas respostas foram salvas na sua conta. O gabarito e o comparativo de desempenho serão apresentados ao final do curso.
+          </p>
+          <button class="btn-action btn-action-primary" onclick="courseUI.navigateTo('sub-1-1')" style="display:inline-flex; align-items:center; gap:0.5rem;">
+            <span>Avançar para o Subtópico 1.1: Importância dos Primeiros Anos</span>
+            ${SVG_ICONS.arrowRight(14)}
+          </button>
+        </div>
+      `;
+    } else {
+      html += `
+        <form class="quiz-container" onsubmit="courseUI.handlePreTestSubmit(event)">
+      `;
+
+      preTestData.questions.forEach((q) => {
+        html += `
+          <div class="question-card" id="pre-q-${q.id}">
+            <div class="question-top-bar">
+              <span class="question-seq-badge">Questão ${q.number} de ${preTestData.questions.length}</span>
+              <span style="font-size:0.72rem; color:var(--gray-500); text-transform:uppercase; font-weight:600;">Diagnóstico Inicial</span>
+            </div>
+            <div class="question-statement-text">${q.statement}</div>
+            <div class="options-list">
+        `;
+
+        q.options.forEach((opt) => {
+          html += `
+            <label class="option-label" onclick="courseUI.handleSelectOption(this)">
+              <input type="radio" name="${q.id}" value="${opt.value}" required style="display:none;">
+              <div class="radio-bullet"></div>
+              <div class="option-content">${opt.label}</div>
+            </label>
+          `;
+        });
+
+        html += `</div></div>`;
+      });
+
+      html += `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border-color); flex-wrap:wrap; gap:1rem;">
+            <span style="font-size:0.8rem; color:var(--gray-500);">Todas as 5 questões são obrigatórias.</span>
+            <button type="submit" class="btn-action btn-action-primary" style="display:flex; align-items:center; gap:0.5rem;">
+              <span>Salvar Respostas e Iniciar Módulo I</span>
+              ${SVG_ICONS.arrowRight(14)}
+            </button>
+          </div>
+        </form>
+      `;
+    }
+
+    html += `</div>`;
+    this.mainContainer.innerHTML = html;
+  }
+
+  handleSelectOption(labelEl) {
+    const parentList = labelEl.closest(".options-list");
+    parentList.querySelectorAll(".option-label").forEach(l => l.classList.remove("selected"));
+    labelEl.classList.add("selected");
+    const radio = labelEl.querySelector("input[type='radio']");
+    if (radio) radio.checked = true;
+  }
+
+  handlePreTestSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+    const answers = {};
+
+    COURSE_DATA.preTest.questions.forEach(q => {
+      answers[q.id] = formData.get(q.id);
+    });
+
+    window.authAndCourseState.submitPreTest(answers);
+    this.showToast("Diagnóstico salvo com sucesso na sua conta.", "success");
+    this.renderSidebar();
+    this.updateCourseRibbon();
+    this.renderPreTest();
+  }
+
+  // --------------------------------------------------------------------------
+  // 5. Renderização dos Subtópicos do Módulo I
+  // --------------------------------------------------------------------------
+  renderSubtopicContent(subtopicId) {
+    const mod1 = COURSE_DATA.modules[0];
+    const subtopic = mod1.subtopics.find(s => s.id === subtopicId);
+    if (!subtopic) return;
+
+    let html = `
+      <div class="content-box-max">
+        <div class="subtopic-academic-header">
+          <div class="subtopic-breadcrumb">
+            <span>RastreiaTEA</span> / <span>${mod1.title.split(':')[0]}</span> / <span>Subtópico ${subtopic.number}</span>
+          </div>
+          <h1 class="subtopic-title-h1">${subtopic.title}</h1>
+          <p class="subtopic-objective">${subtopic.summary}</p>
+        </div>
+    `;
+
+    if (subtopicId === "sub-1-1") html += this.getSubtopic1Content();
+    if (subtopicId === "sub-1-2") html += this.getSubtopic2Content();
+    if (subtopicId === "sub-1-3") html += this.getSubtopic3Content();
+    if (subtopicId === "sub-1-4") html += this.getSubtopic4Content();
+    if (subtopicId === "sub-1-5") html += this.getSubtopic5Content();
+
+    // Vídeos do YouTube Obrigatórios
+    if (subtopic.hasVideo && subtopic.videoIds) {
+      html += `
+        <div class="academic-section">
+          <h3>Vídeos Complementares do Subtópico</h3>
+          <p style="font-size:0.9rem; color:var(--gray-600);">
+            Para liberar o avanço para o próximo subtópico, é necessário pelo menos abrir o vídeo.
+          </p>
+      `;
+
+      subtopic.videoIds.forEach(vidId => {
+        html += this.renderVideoCard(vidId, subtopicId);
+      });
+
+      html += `</div>`;
+    }
+
+    html += this.renderSubtopicFooter(subtopic);
+
+    html += `</div>`;
+    this.mainContainer.innerHTML = html;
+  }
+
+  // Subtópico 1.1
+  getSubtopic1Content() {
+    return `
+      <div class="academic-section">
+        <h3>1. Legislação e Proteção aos Primeiros Anos de Vida</h3>
+        <p>
+          Segundo a Constituição Federal (1988), em seu artigo 227, regulamentado pelo Estatuto da Criança e do Adolescente (1990), ambos reconhecem a criança e o adolescente como sujeitos de direitos, que devem ter asseguradas condições de desenvolvimento pleno e proteção integral da família, do Estado e da sociedade.
+        </p>
+        <p>
+          Sendo assim, todos nós temos uma parcela de responsabilidade, sendo acentuada pelo fato de sermos profissionais de saúde e estarmos em contato direto com elas!
+        </p>
+
+        <table class="table-content">
+          <thead>
+            <tr>
+              <th style="width:30%;">Marco Legal</th>
+              <th>Reconhecimento e Impacto no Desenvolvimento</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:700; color:var(--brand-primary);">Constituição Federal (1988)<br><small>Artigo 227</small></td>
+              <td>Prioridade absoluta da criança como sujeito de direitos com proteção integral garantida.</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--brand-primary);">Estatuto da Criança (1990)<br><small>Lei nº 8.069</small></td>
+              <td>Regulamenta os direitos à vida, à saúde, ao aleitamento materno e à puericultura contínua.</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700; color:var(--brand-primary);">Marco Legal da 1ª Infância<br><small>Lei nº 13.257/2016</small></td>
+              <td>Reconhece o dever do Estado de formular políticas públicas voltadas para crianças de até 6 anos.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="box-instrucional box-pratica-clinica">
+          <div class="box-instrucional-header">
+            ${SVG_ICONS.stethoscope(16, 'var(--brand-secondary-dark)')}
+            <span>Como estas políticas impactam no desenvolvimento infantil?</span>
+          </div>
+          <p>
+            Ao assegurar um desenvolvimento infantil adequado desde a tenra infância, estamos ajudando a romper as desigualdades sociais, o ciclo da pobreza, bem como combatemos diversas formas de violência e construímos uma sociedade mais saudável.
+          </p>
+        </div>
+      </div>
+
+      <div class="academic-section">
+        <h3>2. Primeira Infância e Plasticidade Cerebral</h3>
+        <p>
+          <strong>Primeira Infância = vai da concepção aos primeiros seis anos de vida da criança</strong>. 
+          Nesta fase acontecem vários eventos cruciais, como o amadurecimento do cérebro, aquisição de movimentos, desenvolvimento da capacidade de aprendizado, bem como a iniciação social e afetiva.
+        </p>
+
+        <div class="box-instrucional box-saiba-mais">
+          <div class="box-instrucional-header">
+            ${SVG_ICONS.info(16, 'var(--brand-primary)')}
+            <span>Como a Intervenção Precoce Age no Cérebro?</span>
+          </div>
+          <p>
+            É simples! Se tiver uma estimulação adequada nesta primeira infância, isto irá favorecer a reorganização das conexões neurais. Ou seja, o cérebro descobrirá novas rotas de aprendizado, a fim de compensar possíveis dificuldades apresentadas em algumas áreas do processamento.
+          </p>
+        </div>
+
+        <!-- Diagrama dos Domínios da Atenção Integral -->
+        <div class="diagram-scientific-card">
+          <div class="diagram-scientific-header">
+            <h4>Domínios da Atenção Integral à Criança</h4>
+            <span>Necessários para que as crianças alcancem todo o seu potencial de desenvolvimento</span>
+          </div>
+
+          <div class="diagram-split-layout">
+            <div class="diagram-figure-box">
+              <img src="assets/images/dominios-atencao-integral.png" alt="Domínios da Atenção Integral">
+              <div class="diagram-caption">Figura: Domínios da Atenção Integral para o pleno desenvolvimento.</div>
+            </div>
+
+            <div class="domain-academic-list">
+              <div class="domain-academic-item">
+                <strong>Saúde</strong>
+                <p>Consultas de rotina de puericultura, vacinas em dia e cuidados preventivos contínuos.</p>
+              </div>
+              <div class="domain-academic-item">
+                <strong>Nutrição</strong>
+                <p>Aleitamento materno continuado até os 2 anos ou mais e introdução alimentar adequada.</p>
+              </div>
+              <div class="domain-academic-item">
+                <strong>Cuidados Responsivos</strong>
+                <p>Interações sintonizadas, escuta atenta, afeto e reciprocidade nas brincadeiras.</p>
+              </div>
+              <div class="domain-academic-item">
+                <strong>Segurança e Proteção</strong>
+                <p>Ambiente acolhedor, proteção contra negligência e prevenção de acidentes.</p>
+              </div>
+              <div class="domain-academic-item">
+                <strong>Aprendizagem Precoce</strong>
+                <p>Estímulos positivos diários, brincar e exploração do ambiente.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="box-instrucional box-atencao">
+          <div class="box-instrucional-header">
+            ${SVG_ICONS.alertTriangle(16, '#92400e')}
+            <span>Não Espere Fechar Diagnóstico para Estimular</span>
+          </div>
+          <p>
+            Se você identificou algum atraso no desenvolvimento da criança, oriente e encaminhe para iniciar os estímulos o mais precoce possível. <strong>Não espere fechar um diagnóstico</strong>: os estímulos podem ir acontecendo paralelamente, pois desta forma a criança pode usufruir da plasticidade neural inerente desta fase, antes que ocorra a poda sináptica e haja redução da flexibilidade cerebral.
+          </p>
+        </div>
+      </div>
+    `;
+  }
+
+  // Subtópico 1.2
+  getSubtopic2Content() {
+    return `
+      <div class="academic-section">
+        <h3>1. Marcos do Desenvolvimento Infantil</h3>
+        <p>
+          Para que uma criança tenha um pleno desenvolvimento infantil, várias dimensões da vida dela precisam ser construídas e integradas: desenvolvimento físico, cognitivo, linguagem e socioemocional. E se uma destas áreas for comprometida, todo o processo pode sofrer alterações.
+        </p>
+
+        <div class="box-instrucional box-saiba-mais">
+          <div class="box-instrucional-header">
+            ${SVG_ICONS.info(16, 'var(--brand-primary)')}
+            <span>A Brincadeira de "Esconde-Achou" (6 a 9 meses)</span>
+          </div>
+          <p>
+            O brincar de "esconde-achou" é um marco que deve ser alcançado entre o sexto e nono mês de vida. É uma brincadeira simples, mas que estimula a motricidade, a linguagem, as relações sociais e permite que a criança aprenda a <strong>permanência do objeto</strong>: compreender que pessoas e objetos continuam existindo mesmo quando ela não os vê.
+          </p>
+        </div>
+
+        <!-- Seletor de Marcos por Faixa Etária -->
+        <div class="milestone-browser-card">
+          <h4 style="font-size:1.15rem; font-weight:700; color:var(--brand-primary-dark); margin-bottom:0.75rem;">
+            Marcos Esperados e Orientações aos Pais por Faixa Etária
+          </h4>
+          <p style="font-size:0.85rem; color:var(--gray-600); margin-bottom:1.25rem;">
+            Clique nas faixas etárias para revisar as ações esperadas e como orientar os pais:
+          </p>
+
+          <div class="age-tabs-container">
+            ${COURSE_DATA.milestones.map((m, idx) => `
+              <button class="age-tab-btn ${idx === 3 ? 'active' : ''}" onclick="courseUI.handleSelectAgeTab(${idx})">
+                ${m.ageGroup}
+              </button>
+            `).join('')}
+          </div>
+
+          <div id="age-tab-content-area">
+            <!-- Dinâmico -->
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  handleSelectAgeTab(index) {
+    const data = COURSE_DATA.milestones[index];
+    if (!data) return;
+
+    document.querySelectorAll(".age-tab-btn").forEach((b, i) => b.classList.toggle("active", i === index));
+
+    const container = document.getElementById("age-tab-content-area");
+    if (!container) return;
+
+    container.innerHTML = `
+      <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:var(--border-radius-sm); padding:1.25rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; border-bottom:1px solid var(--gray-200); padding-bottom:0.5rem;">
+          <strong style="font-size:1.1rem; color:var(--brand-primary-dark);">${data.ageGroup}</strong>
+          <span style="font-size:0.78rem; font-weight:700; color:#166534; background:var(--brand-success-light); padding:0.2rem 0.6rem; border-radius:3px;">${data.tag}</span>
+        </div>
+
+        <div class="milestone-detail-view">
+          <div class="milestone-column">
+            <h5>Ações Esperadas da Criança</h5>
+            <p style="font-size:0.88rem; color:var(--gray-800); line-height:1.6;">${data.expectedActions}</p>
+          </div>
+
+          <div class="milestone-column">
+            <h5>Como Orientar os Pais a Estimular</h5>
+            <ul>
+              ${data.parentTips.map(t => `<li>${t}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div class="box-instrucional box-atencao" style="margin:1rem 0 0 0;">
+          <div class="box-instrucional-header">
+            ${SVG_ICONS.alertTriangle(16, '#92400e')}
+            <span>Alerta Importante</span>
+          </div>
+          <p style="font-size:0.88rem;">${data.alert}</p>
+        </div>
+      </div>
+    `;
+  }
+
+  // Subtópico 1.3
+  getSubtopic3Content() {
+    return `
+      <div class="academic-section">
+        <h3>1. Variações do Desenvolvimento Típico vs. Sinais de Alerta</h3>
+        <p>
+          Estes sintomas apresentados pela criança não devem ser encarados como corriqueiros, inerentes da fase infantil ou mesmo como uma criança de comportamento difícil. Muitas vezes é apenas uma forma diferente de ver e sentir o mundo, que precisa da sensibilidade e empatia profissional para saber distinguir um desenvolvimento típico dos sinais de alerta!
+        </p>
+
+        <div class="clinical-case-box">
+          <div class="clinical-case-header">
+            <span class="case-badge">Simulação Clínica</span>
+            <h4>Situação na Recepção da UBS</h4>
+          </div>
+
+          <div class="clinical-case-body">
+            <p style="font-size:0.95rem; line-height:1.7; margin-bottom:1rem;">
+              A criança chega à consulta de puericultura com os pais, mas desde a recepção, em que tem uma fila de espera e muito barulho, ela começa a ficar irritada, chorar intensamente e não aceita ser tocada por nenhum profissional de saúde. Esta situação merece um olhar mais atencioso?
+            </p>
+
+            <div class="case-photo-container">
+              <img src="assets/images/consulta-puericultura.jpg" alt="Consulta de Puericultura na UBS">
+              <div class="case-photo-caption">Consulta de puericultura: momento propício para escuta qualificada dos pais e observação direta.</div>
+            </div>
+
+            <!-- As 4 Perguntas Chave -->
+            <div class="interview-checklist">
+              <h5 style="font-size:0.95rem; font-weight:700; color:var(--brand-primary-dark); text-transform:uppercase; margin-bottom:0.5rem;">
+                Perguntas aos Pais no Rastreio do TEA
+              </h5>
+              <p style="font-size:0.85rem; color:var(--gray-600); margin-bottom:1rem;">
+                Assinale as situações frequentemente relatadas pelos cuidadores:
+              </p>
+
+              <label class="interview-item">
+                <input type="checkbox" onchange="courseUI.handleCaseCheckboxes()">
+                <div class="interview-text">1. "Ele enfileira objetos? (ex: carrinhos, animais...)"</div>
+              </label>
+
+              <label class="interview-item">
+                <input type="checkbox" onchange="courseUI.handleCaseCheckboxes()">
+                <div class="interview-text">2. "Costuma brincar apenas com um tipo de brinquedo? (ex: hiperfoco em dinossauros, carros, números...)"</div>
+              </label>
+
+              <label class="interview-item">
+                <input type="checkbox" onchange="courseUI.handleCaseCheckboxes()">
+                <div class="interview-text">3. "Apresenta dificuldade de interagir com outras crianças? (ex: costuma brincar sozinho, mesmo tendo outras crianças no ambiente)"</div>
+              </label>
+
+              <label class="interview-item">
+                <input type="checkbox" onchange="courseUI.handleCaseCheckboxes()">
+                <div class="interview-text">4. "Em ambientes com muitos sons ele(a) fica irritado, estressado?"</div>
+              </label>
+
+              <div id="case-alert-box" class="box-instrucional box-atencao" style="display:none; margin:1rem 0 0 0;">
+                <div class="box-instrucional-header">
+                  ${SVG_ICONS.alertTriangle(16, '#92400e')}
+                  <span>Atenção Profissional</span>
+                </div>
+                <p style="font-size:0.88rem;">
+                  Se as respostas à maioria destas perguntas forem positivas, atenção! Isto pode ser um aviso e a equipe de profissionais da atenção básica deve estar atenta e ciente de que deve ser iniciado o rastreio o mais brevemente possível.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  handleCaseCheckboxes() {
+    const checked = document.querySelectorAll(".interview-checklist input[type='checkbox']:checked").length;
+    const alertBox = document.getElementById("case-alert-box");
+    if (alertBox) {
+      alertBox.style.display = checked >= 2 ? "block" : "none";
+    }
+  }
+
+  // Subtópico 1.4
+  getSubtopic4Content() {
+    return `
+      <div class="academic-section">
+        <h3>1. Utilização da Caderneta da Criança e do Prontuário Eletrônico</h3>
+        <p>
+          Um aliado do profissional de saúde durante as consultas de puericultura consiste na Caderneta da Criança. É essencial estimular os pais a sempre a levarem em todas as consultas de seus filhos. Mesmo dispondo da possibilidade de preencher as informações online no prontuário, não hesite em preencher a versão física também.
+        </p>
+
+        <div class="box-instrucional box-atencao">
+          <div class="box-instrucional-header">
+            ${SVG_ICONS.alertTriangle(16, '#92400e')}
+            <span>Consulta Puerperal Domiciliar na 1ª Semana</span>
+          </div>
+          <p>
+            A primeira consulta puerperal deve ocorrer no domicílio nos <strong>primeiros 7 dias de vida</strong>, em que os profissionais devem fazer a visita domiciliar pós-alta hospitalar.
+          </p>
+        </div>
+
+        <h4 style="font-size:1.15rem; font-weight:700; color:var(--brand-primary-dark); margin:2rem 0 1rem 0;">
+          Esquema de Consultas de Puericultura Recomendado
+        </h4>
+
+        <div class="timeline-grid">
+          ${COURSE_DATA.puericulturaSchedule.map(s => `
+            <div class="timeline-row">
+              <div class="timeline-col-age">
+                <strong>${s.period}</strong>
+                <span>${s.type}</span>
+              </div>
+              <div class="timeline-col-focus">
+                ${s.focus}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="box-instrucional box-saiba-mais">
+          <div class="box-instrucional-header">
+            ${SVG_ICONS.info(16, 'var(--brand-primary)')}
+            <span>Pontos Relevantes para Avaliar em Toda Consulta de Rotina</span>
+          </div>
+          <p>
+            1. Alimentação da criança;<br>
+            2. Peso, comprimento ou altura e perímetro cefálico (este último até os 2 anos);<br>
+            3. Vacinas (Calendário Básico do PNI);<br>
+            4. Marcos de desenvolvimento infantil;<br>
+            5. Prevenção de acidentes;<br>
+            6. Identificação de problemas ou riscos para a saúde;<br>
+            7. Outros cuidados e orientações gerais.
+          </p>
+        </div>
+      </div>
+    `;
+  }
+
+  // Subtópico 1.5
+  getSubtopic5Content() {
+    return `
+      <div class="academic-section">
+        <h3>1. Vídeos da Fundação Maria Cecília Souto Vidigal & Materiais de Apoio</h3>
+        <p>
+          Como material complementar, sugerimos os vídeos desenvolvidos pela Fundação Maria Cecília Souto Vidigal sobre a primeira infância, que sintetizam e ampliam nosso olhar profissional para esta fase tão importante.
+        </p>
+
+        <div style="background:#ffffff; border-left:4px solid var(--brand-secondary); border:1px solid var(--border-color); border-left-width:4px; padding:1.5rem; margin:1.5rem 0;">
+          <blockquote style="font-size:1.25rem; font-style:italic; color:var(--gray-900); line-height:1.5; margin-bottom:0.5rem;">
+            "A infância é o chão que pisamos a vida inteira."
+          </blockquote>
+          <span style="font-size:0.85rem; font-weight:700; color:var(--brand-secondary-dark);">— Lya Luft</span>
+        </div>
+
+        <h4 style="font-size:1.15rem; font-weight:700; color:var(--brand-primary-dark); margin:2rem 0 1rem 0;">
+          Links e Páginas Oficiais Indicadas no Curso
+        </h4>
+
+        <table class="table-content">
+          <thead>
+            <tr>
+              <th style="width:35%;">Recurso</th>
+              <th>Link Oficial</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight:700;">Fundação Maria Cecília Souto Vidigal</td>
+              <td><a href="https://fundacaomariacecilia.org.br" target="_blank" rel="noopener" style="color:var(--brand-primary); display:inline-flex; align-items:center; gap:0.25rem;">fundacaomariacecilia.org.br ${SVG_ICONS.externalLink(12)}</a></td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">UNICEF Brasil — Desenvolvimento Infantil</td>
+              <td><a href="https://www.unicef.org/brazil/desenvolvimento-infantil" target="_blank" rel="noopener" style="color:var(--brand-primary); display:inline-flex; align-items:center; gap:0.25rem;">unicef.org/brazil/desenvolvimento-infantil ${SVG_ICONS.externalLink(12)}</a></td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">Ministério da Saúde — Primeira Infância</td>
+              <td><a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-crianca/primeira-infancia" target="_blank" rel="noopener" style="color:var(--brand-primary); display:inline-flex; align-items:center; gap:0.25rem;">gov.br/saude/primeira-infancia ${SVG_ICONS.externalLink(12)}</a></td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">Calendário Básico de Vacinação Infantil (PNI)</td>
+              <td><a href="http://pni.datasus.gov.br/calendario_vacina_Infantil.asp" target="_blank" rel="noopener" style="color:var(--brand-primary); display:inline-flex; align-items:center; gap:0.25rem;">pni.datasus.gov.br ${SVG_ICONS.externalLink(12)}</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  // Reprodutor de Vídeo
+  renderVideoCard(videoId, subtopicId) {
+    const video = COURSE_DATA.videos[videoId] || {
+      id: videoId,
+      title: "Vídeo Educativo",
+      author: "Fundação Maria Cecília Souto Vidigal",
+      duration: "04:30 min",
+      description: "Conteúdo complementar sobre neurodesenvolvimento e primeira infância."
+    };
+
+    const isWatched = window.authAndCourseState.isVideoOpened(videoId);
+
+    return `
+      <div class="video-card-container ${isWatched ? 'watched' : ''}" id="video-box-${videoId}">
+        <div class="video-meta-top">
+          <div>
+            <div class="video-title-text">${video.title}</div>
+            <div class="video-source-text">Fonte: ${video.author} • Duração: ${video.duration}</div>
+          </div>
+          <span class="video-status-indicator ${isWatched ? 'completed' : 'pending'}" id="v-status-${videoId}">
+            ${isWatched ? `${SVG_ICONS.check(12, '#166534')} Vídeo Visualizado` : `${SVG_ICONS.video(12, '#92400e')} Obrigatório Abrir para Avançar`}
+          </span>
+        </div>
+
+        <p style="font-size:0.88rem; color:var(--gray-700); margin-bottom:1rem;">
+          ${video.description}
+        </p>
+
+        <div class="video-frame-box">
+          <iframe 
+            id="iframe-${videoId}"
+            src="https://www.youtube.com/embed/${videoId}?enablejsapi=1&rel=0" 
+            title="${video.title}" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="video-action-bar">
+          <span>
+            ${isWatched 
+              ? 'Status: Vídeo visualizado! Requisito preenchido com sucesso.' 
+              : 'Atenção: É necessário pelo menos abrir/iniciar o vídeo para habilitar o avanço.'}
+          </span>
+          <button class="btn-action btn-action-secondary" onclick="courseUI.handleManualVideoConfirmation('${videoId}', '${subtopicId}')" style="display:inline-flex; align-items:center; gap:0.4rem;">
+            ${isWatched ? `${SVG_ICONS.check(12)} Visualizado` : `${SVG_ICONS.play(11)} Abrir / Confirmar Visualização`}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  handleManualVideoConfirmation(videoId, subtopicId) {
+    const isNew = window.authAndCourseState.markVideoOpened(videoId);
+    if (isNew) {
+      this.showToast("Vídeo aberto com sucesso! Requisito cumprido.", "success");
+    }
+
+    const badge = document.getElementById(`v-status-${videoId}`);
+    if (badge) {
+      badge.className = "video-status-indicator completed";
+      badge.innerHTML = `${SVG_ICONS.check(12, '#166534')} Vídeo Visualizado`;
+    }
+
+    const box = document.getElementById(`video-box-${videoId}`);
+    if (box) box.classList.add("watched");
+
+    this.updateSubtopicAdvanceButton(subtopicId);
+    this.renderSidebar();
+    this.updateCourseRibbon();
+  }
+
+  renderSubtopicFooter(subtopic) {
+    const mod1 = COURSE_DATA.modules[0];
+    const currentIndex = mod1.subtopics.findIndex(s => s.id === subtopic.id);
+    const prevSub = currentIndex > 0 ? mod1.subtopics[currentIndex - 1] : null;
+    const nextSub = currentIndex < mod1.subtopics.length - 1 ? mod1.subtopics[currentIndex + 1] : null;
+
+    const canAdvance = window.authAndCourseState.canAdvanceSubtopic(subtopic.id);
+
+    return `
+      <div class="subtopic-footer-bar">
+        <div>
+          ${prevSub ? `
+            <button class="btn-action btn-action-secondary" onclick="courseUI.navigateTo('${prevSub.id}')" style="display:inline-flex; align-items:center; gap:0.4rem;">
+              ${SVG_ICONS.arrowLeft(14)}
+              <span>Subtópico ${prevSub.number}</span>
+            </button>
+          ` : `
+            <button class="btn-action btn-action-secondary" onclick="courseUI.navigateTo('pretest')" style="display:inline-flex; align-items:center; gap:0.4rem;">
+              ${SVG_ICONS.arrowLeft(14)}
+              <span>Diagnóstico Inicial</span>
+            </button>
+          `}
+        </div>
+
+        <div style="font-size:0.82rem; color:var(--gray-600);">
+          ${subtopic.hasVideo && !canAdvance 
+            ? `<span style="color:var(--brand-accent); font-weight:700; display:inline-flex; align-items:center; gap:0.3rem;">${SVG_ICONS.alertTriangle(14, 'var(--brand-accent)')} Abra o vídeo acima para avançar.</span>` 
+            : `Subtópico ${subtopic.number} de ${mod1.subtopics.length}`}
+        </div>
+
+        <div>
+          ${nextSub ? `
+            <button 
+              class="btn-action btn-action-primary" 
+              id="btn-sub-advance"
+              ${canAdvance ? '' : 'disabled'}
+              onclick="courseUI.handleAdvanceSubtopic('${subtopic.id}', '${nextSub.id}')"
+              style="display:inline-flex; align-items:center; gap:0.5rem;">
+              <span>Concluir & Avançar para ${nextSub.number}</span>
+              ${SVG_ICONS.arrowRight(14)}
+            </button>
+          ` : `
+            <button 
+              class="btn-action btn-action-success" 
+              id="btn-sub-advance"
+              ${canAdvance ? '' : 'disabled'}
+              onclick="courseUI.handleAdvanceSubtopic('${subtopic.id}', 'sub-1-6')"
+              style="display:inline-flex; align-items:center; gap:0.5rem;">
+              <span>Ir para o Questionário do Módulo I</span>
+              ${SVG_ICONS.arrowRight(14)}
+            </button>
+          `}
+        </div>
+      </div>
+    `;
+  }
+
+  updateSubtopicAdvanceButton(subtopicId) {
+    const canAdvance = window.authAndCourseState.canAdvanceSubtopic(subtopicId);
+    const btn = document.getElementById("btn-sub-advance");
+    if (btn) btn.disabled = !canAdvance;
+  }
+
+  handleAdvanceSubtopic(currentId, nextId) {
+    if (!window.authAndCourseState.canAdvanceSubtopic(currentId)) {
+      this.showToast("Atenção: abra o vídeo deste subtópico para liberar o avanço.", "warning");
+      return;
+    }
+
+    window.authAndCourseState.completeSubtopicAndAdvance(currentId, nextId);
+    this.navigateTo(nextId);
+  }
+
+  // --------------------------------------------------------------------------
+  // 6. Questionário do Módulo I (Critério de 70% de Aprovação)
+  // --------------------------------------------------------------------------
+  renderModule1Quiz() {
+    const quiz = COURSE_DATA.module1Quiz;
+    const user = window.authAndCourseState.getCurrentUser();
+    const quizState = user.progress.module1Quiz;
+
+    let html = `
+      <div class="content-box-max">
+        <div class="subtopic-academic-header">
+          <div class="subtopic-breadcrumb">
+            <span>RastreiaTEA</span> / <span>Módulo I</span> / <span>Questionário do Módulo</span>
+          </div>
+          <h1 class="subtopic-title-h1">${quiz.title}</h1>
+          <p class="subtopic-objective">
+            Para passar no módulo, é necessário obter ao menos <strong>70% de acertos</strong> (mínimo de 4 acertos em 5 questões).
+          </p>
+        </div>
+    `;
+
+    if (quizState.completed) {
+      html += `
+        <div class="eval-result-banner ${quizState.passed ? 'passed' : 'failed'}">
+          <div class="eval-score-box">
+            <span class="eval-score-pct">${quizState.percentage}%</span>
+            <span class="eval-score-sub">${quizState.passed ? 'Aprovado' : 'Tente Novamente'}</span>
+          </div>
+          <div class="eval-result-details">
+            <h4>${quizState.passed ? 'Parabéns! Você foi aprovado(a) no Módulo I!' : 'Você não atingiu os 70% necessários.'}</h4>
+            <p>
+              ${quizState.passed
+                ? `Você acertou <strong>${quizState.score} de ${quiz.questions.length} questões (${quizState.percentage}%)</strong>! O Módulo I foi concluído com sucesso e você já pode fazer o Pós-Teste comparativo.`
+                : `Você acertou <strong>${quizState.score} de ${quiz.questions.length} questões (${quizState.percentage}%)</strong>. É necessário atingir ao menos 70% para passar. Veja os comentários abaixo e refaça o questionário.`}
+            </p>
+            <div style="margin-top:1rem;">
+              ${!quizState.passed ? `
+                <button class="btn-action btn-action-primary" onclick="courseUI.handleRetryModuleQuiz()">
+                  Refazer Questionário do Módulo I
+                </button>
+              ` : `
+                <button class="btn-action btn-action-success" onclick="courseUI.navigateTo('posttest')" style="display:inline-flex; align-items:center; gap:0.5rem;">
+                  <span>Ir para o Pós-Teste & Painel de Evolução</span>
+                  ${SVG_ICONS.arrowRight(14)}
+                </button>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    html += `
+      <form class="quiz-container" onsubmit="courseUI.handleModuleQuizSubmit(event)">
+    `;
+
+    quiz.questions.forEach((q) => {
+      const userAnswer = quizState.answers ? quizState.answers[q.id] : null;
+      const isAnswered = userAnswer !== undefined && userAnswer !== null;
+      const isCorrect = isAnswered && userAnswer === q.correctAnswer;
+
+      html += `
+        <div class="question-card" id="m1-q-${q.id}">
+          <div class="question-top-bar">
+            <span class="question-seq-badge">Afirmação ${q.number} de ${quiz.questions.length}</span>
+            ${quizState.completed ? `
+              <span style="font-size:0.75rem; font-weight:700; color:${isCorrect ? '#166534' : 'var(--brand-danger)'}; display:flex; align-items:center; gap:0.25rem;">
+                ${isCorrect ? `${SVG_ICONS.check(13, '#166534')} Resposta Correta` : `${SVG_ICONS.cross(13, 'var(--brand-danger)')} Resposta Incorreta`}
+              </span>
+            ` : ''}
+          </div>
+          <div class="question-statement-text">${q.statement}</div>
+          <div class="options-list">
+      `;
+
+      q.options.forEach((opt) => {
+        let labelClass = "";
+        const isSelected = userAnswer === opt.value;
+        if (isSelected) labelClass += " selected";
+        if (quizState.completed) {
+          if (opt.value === q.correctAnswer) labelClass += " correct-answer";
+          if (isSelected && opt.value !== q.correctAnswer) labelClass += " wrong-answer";
+        }
+
+        html += `
+          <label class="option-label ${labelClass}" onclick="${quizState.completed ? '' : 'courseUI.handleSelectOption(this)'}">
+            <input type="radio" name="${q.id}" value="${opt.value}" ${isSelected ? 'checked' : ''} ${quizState.completed ? 'disabled' : ''} required style="display:none;">
+            <div class="radio-bullet"></div>
+            <div class="option-content">${opt.label}</div>
+          </label>
+        `;
+      });
+
+      html += `</div>`;
+
+      if (quizState.completed) {
+        html += `
+          <div class="feedback-callout ${isCorrect ? 'correct' : 'incorrect'}">
+            <strong>Comentário:</strong> ${q.feedback}
+          </div>
+        `;
+      }
+
+      html += `</div>`;
+    });
+
+    if (!quizState.completed) {
+      html += `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border-color); flex-wrap:wrap; gap:1rem;">
+          <span style="font-size:0.8rem; color:var(--gray-500);">Critério de aprovação: 70% de acertos.</span>
+          <button type="submit" class="btn-action btn-action-primary" style="display:flex; align-items:center; gap:0.5rem;">
+            <span>Enviar Questionário</span>
+            ${SVG_ICONS.arrowRight(14)}
+          </button>
+        </div>
+      `;
+    }
+
+    html += `</form></div>`;
+    this.mainContainer.innerHTML = html;
+  }
+
+  handleModuleQuizSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+    const answers = {};
+
+    COURSE_DATA.module1Quiz.questions.forEach(q => {
+      answers[q.id] = formData.get(q.id);
+    });
+
+    const res = window.authAndCourseState.submitModule1Quiz(answers);
+    if (res.passed) {
+      this.showToast(`Parabéns! Aprovado com ${res.percentage}% de acertos!`, "success");
+    } else {
+      this.showToast(`Você obteve ${res.percentage}%. É necessário atingir 70% para passar.`, "warning");
+    }
+
+    this.renderSidebar();
+    this.updateCourseRibbon();
+    this.renderModule1Quiz();
+  }
+
+  handleRetryModuleQuiz() {
+    const user = window.authAndCourseState.getCurrentUser();
+    if (!user) return;
+    user.progress.module1Quiz.completed = false;
+    user.progress.module1Quiz.answers = {};
+    window.authAndCourseState.saveProgress();
+    this.renderModule1Quiz();
+  }
+
+  // --------------------------------------------------------------------------
+  // 7. Pós-Teste & Painel de Evolução do Aluno com Certificado RastreiaTEA
+  // --------------------------------------------------------------------------
+  renderPostTest() {
+    const preTestData = COURSE_DATA.preTest;
+    const user = window.authAndCourseState.getCurrentUser();
+    const state = user.progress.postTest;
+
+    let html = `
+      <div class="content-box-max">
+        <div class="subtopic-academic-header">
+          <div class="subtopic-breadcrumb">
+            <span>RastreiaTEA</span> / <span>Pós-Teste Final</span>
+          </div>
+          <h1 class="subtopic-title-h1">Pós-Teste & Evolução do Aluno</h1>
+          <p class="subtopic-objective">
+            Agora que você concluiu o Módulo I, responda novamente às 5 perguntas iniciais para sabermos exatamente o quanto você evoluiu!
+          </p>
+        </div>
+    `;
+
+    if (state.completed) {
+      html += this.getEvolutionDashboardHtml();
+    } else {
+      html += `
+        <form class="quiz-container" onsubmit="courseUI.handlePostTestSubmit(event)">
+      `;
+
+      preTestData.questions.forEach((q) => {
+        html += `
+          <div class="question-card" id="post-q-${q.id}">
+            <div class="question-top-bar">
+              <span class="question-seq-badge">Questão ${q.number} de ${preTestData.questions.length}</span>
+              <span style="font-size:0.72rem; color:var(--gray-500); text-transform:uppercase; font-weight:600;">Pós-Teste</span>
+            </div>
+            <div class="question-statement-text">${q.statement}</div>
+            <div class="options-list">
+        `;
+
+        q.options.forEach((opt) => {
+          html += `
+            <label class="option-label" onclick="courseUI.handleSelectOption(this)">
+              <input type="radio" name="${q.id}" value="${opt.value}" required style="display:none;">
+              <div class="radio-bullet"></div>
+              <div class="option-content">${opt.label}</div>
+            </label>
+          `;
+        });
+
+        html += `</div></div>`;
+      });
+
+      html += `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border-color); flex-wrap:wrap; gap:1rem;">
+            <span style="font-size:0.8rem; color:var(--gray-500);">Ao enviar, o comparativo e seu certificado serão exibidos.</span>
+            <button type="submit" class="btn-action btn-action-primary" style="display:flex; align-items:center; gap:0.5rem;">
+              <span>Concluir Pós-Teste e Ver Evolução</span>
+              ${SVG_ICONS.arrowRight(14)}
+            </button>
+          </div>
+        </form>
+      `;
+    }
+
+    html += `</div>`;
+    this.mainContainer.innerHTML = html;
+  }
+
+  handlePostTestSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+    const answers = {};
+
+    COURSE_DATA.preTest.questions.forEach(q => {
+      answers[q.id] = formData.get(q.id);
+    });
+
+    const report = window.authAndCourseState.submitPostTest(answers);
+    this.showToast(`Pós-teste concluído! Sua evolução foi de +${report.deltaPercent}%.`, "success");
+    this.renderSidebar();
+    this.updateCourseRibbon();
+    this.renderPostTest();
+  }
+
+  getEvolutionDashboardHtml() {
+    const report = window.authAndCourseState.getComparativeReport();
+    const user = window.authAndCourseState.getCurrentUser();
+    const preQuestions = COURSE_DATA.preTest.questions;
+
+    return `
+      <div class="evolution-report-container">
+        <h3 style="font-size:1.35rem; font-weight:800; color:var(--brand-primary-dark); text-align:center; margin-bottom:0.5rem;">
+          Painel de Evolução do Conhecimento
+        </h3>
+        <p style="text-align:center; font-size:0.9rem; color:var(--gray-600); max-width:650px; margin:0 auto 1.5rem auto;">
+          Aqui está a comparação entre o seu Questionário Diagnóstico do início e o seu Pós-Teste, <strong>${user.name}</strong>:
+        </p>
+
+        <div class="evolution-kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Diagnóstico Inicial (Pré-teste)</div>
+            <div class="kpi-val">${report.initialPercent}%</div>
+            <div class="kpi-sub">${report.initialScore} acertos de ${report.total}</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-label">Avaliação Final (Pós-teste)</div>
+            <div class="kpi-val" style="color:var(--brand-primary);">${report.finalPercent}%</div>
+            <div class="kpi-sub">${report.finalScore} acertos de ${report.total}</div>
+          </div>
+
+          <div class="kpi-card gain">
+            <div class="kpi-label" style="color:#166534;">Sua Evolução</div>
+            <div class="kpi-val" style="display:flex; align-items:center; justify-content:center; gap:0.35rem;">
+              ${SVG_ICONS.trendingUp(24, '#166534')} +${report.deltaPercent}%
+            </div>
+            <div class="kpi-sub" style="color:#166534; font-weight:700;">Ganho de conhecimento</div>
+          </div>
+        </div>
+
+        <!-- Gabarito Oficial Comentado -->
+        <h4 style="font-size:1.15rem; font-weight:700; color:var(--brand-primary-dark); margin:2rem 0 1rem 0;">
+          Gabarito Comentado das Questões
+        </h4>
+
+        ${preQuestions.map(q => `
+          <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:var(--border-radius-sm); padding:1.25rem; margin-bottom:1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <strong style="color:var(--brand-primary-dark); font-size:0.9rem;">Questão ${q.number}</strong>
+              <span style="font-weight:700; font-size:0.8rem; background:var(--brand-primary-light); color:var(--brand-primary-dark); padding:0.15rem 0.5rem; border-radius:3px;">
+                Resposta Correta: (${q.correctAnswer.toUpperCase()})
+              </span>
+            </div>
+            <div style="font-size:0.88rem; color:var(--gray-800); margin-bottom:0.75rem; white-space:pre-line;">
+              ${q.statement}
+            </div>
+            <div class="feedback-callout correct" style="margin:0;">
+              <strong>Explicação:</strong> ${q.explanation}
+            </div>
+          </div>
+        `).join('')}
+
+        <!-- Certificado RastreiaTEA -->
+        <div class="certificate-official" id="certificate-print-area">
+          <div class="cert-header">
+            <div class="cert-inst-title">RastreiaTEA</div>
+            <div class="cert-inst-sub">Plataforma de Capacitação em Saúde da Criança e Neurodesenvolvimento</div>
+          </div>
+
+          <h2 class="cert-main-heading">Certificado de Conclusão</h2>
+
+          <div class="cert-body-text">
+            Certificamos que <strong><span class="cert-student-highlight">${user.name}</span></strong> (${user.role}) concluiu o módulo <strong>RastreiaTEA: Vigilância do Desenvolvimento Infantil na Atenção Primária (Módulo I)</strong>, obtendo aproveitamento final de <strong>${report.finalPercent}%</strong> no teste avaliativo e demonstrando evolução pedagógica na plataforma RastreiaTEA, em <strong>${new Date().toLocaleDateString('pt-BR')}</strong>.
+          </div>
+
+          <div class="cert-signatures-grid">
+            <div class="cert-sig-block">
+              <strong>Coordenação Pedagógica</strong><br>
+              RastreiaTEA
+            </div>
+            <div class="cert-sig-block">
+              <strong>Plataforma RastreiaTEA</strong><br>
+              Capacitação Online
+            </div>
+          </div>
+
+          <div class="cert-auth-footer">
+            <span>Certificado emitido digitalmente pela plataforma RastreiaTEA</span>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:1rem; margin-top:2rem;">
+          <button class="btn-action btn-action-secondary" onclick="window.print()" style="display:inline-flex; align-items:center; gap:0.4rem;">
+            ${SVG_ICONS.printer(14)}
+            <span>Imprimir Certificado (PDF)</span>
+          </button>
+          <button class="btn-action btn-action-primary" onclick="courseUI.navigateTo('welcome')" style="display:inline-flex; align-items:center; gap:0.4rem;">
+            <span>Voltar ao Início do Curso</span>
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  openUserDetailsModal() {
+    const user = window.authAndCourseState.getCurrentUser();
+    if (!user) return;
+
+    alert(`Dados do Usuário (RastreiaTEA):\n\nNome: ${user.name}\nE-mail: ${user.email}\nProfissão: ${user.role}`);
+  }
+
+  showToast(message, type = "info") {
+    let container = document.getElementById("toast-container");
+    if (!container) {
+      container = document.createElement("div");
+      container.id = "toast-container";
+      container.className = "toast-container";
+      document.body.appendChild(container);
+    }
+
+    const toast = document.createElement("div");
+    toast.className = `toast toast-${type}`;
+    toast.textContent = message;
+    container.appendChild(toast);
+
+    setTimeout(() => {
+      toast.style.opacity = "0";
+      setTimeout(() => toast.remove(), 300);
+    }, 4000);
+  }
+}
+
+window.courseUI = new CourseUI();

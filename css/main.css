@@ -1,0 +1,352 @@
+/* ==========================================================================
+   RastreiaTEA - Identidade Visual Profissional
+   Design Sóbrio, Didático, Limpo e Moderno para Área da Saúde
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Cores Principais RastreiaTEA */
+  --brand-primary: #0d47a1;        /* Azul Saúde Profundo */
+  --brand-primary-dark: #072d6b;   /* Azul Escuro / Marinha */
+  --brand-primary-light: #e3f2fd;  /* Azul Suave */
+  --brand-primary-subtle: #f4f8fe;
+  
+  --brand-secondary: #0d9488;      /* Verde Azulado / Terapêutico */
+  --brand-secondary-dark: #0f766e;
+  --brand-secondary-light: #ccfbf1;
+  
+  --brand-accent: #d97706;         /* Âmbar Didático / Atenção */
+  --brand-accent-light: #fef3c7;
+  
+  --brand-danger: #dc2626;         /* Vermelho Alerta */
+  --brand-danger-light: #fee2e2;
+
+  --brand-success: #16a34a;        /* Verde Conclusão / Aprovação */
+  --brand-success-light: #dcfce7;
+
+  /* Escala de Neutros */
+  --gray-900: #111827;
+  --gray-800: #1f2937;
+  --gray-700: #374151;
+  --gray-600: #4b5563;
+  --gray-500: #6b7280;
+  --gray-400: #9ca3af;
+  --gray-300: #d1d5db;
+  --gray-200: #e5e7eb;
+  --gray-100: #f3f4f6;
+  --gray-50: #f9fafb;
+  --white: #ffffff;
+
+  /* Tipografia */
+  --font-main: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, Menlo, monospace;
+
+  /* Bordas e Sombras */
+  --border-color: #e5e7eb;
+  --border-radius-sm: 6px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  
+  --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-elevated: 0 10px 25px -3px rgba(13, 71, 161, 0.1);
+
+  /* Dimensões */
+  --header-height: 70px;
+  --sidebar-width: 310px;
+}
+
+/* Reset Padrão */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: #f8fafc;
+  color: var(--gray-800);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --------------------------------------------------------------------------
+   1. Cabeçalho Principal RastreiaTEA
+   -------------------------------------------------------------------------- */
+.app-header {
+  height: var(--header-height);
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+}
+
+.brand-symbol {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.symbol-box {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--border-radius-md);
+  background: var(--brand-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 6px rgba(13, 71, 161, 0.25);
+}
+
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.title-main {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--brand-primary-dark);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.title-main span {
+  color: var(--brand-secondary);
+}
+
+.title-sub {
+  font-size: 0.72rem;
+  color: var(--gray-500);
+  font-weight: 600;
+}
+
+/* Painel do Usuário Logado */
+.header-user-panel {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.user-session-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0.85rem;
+  background: var(--brand-primary-subtle);
+  border: 1px solid var(--brand-primary-light);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.user-session-card:hover {
+  background: var(--brand-primary-light);
+}
+
+.user-initials-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.user-meta-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.user-name-text {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+.user-role-text {
+  font-size: 0.72rem;
+  color: var(--brand-primary);
+  font-weight: 600;
+}
+
+.btn-logout {
+  background: #ffffff;
+  border: 1px solid var(--gray-300);
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--border-radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gray-700);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.15s;
+}
+
+.btn-logout:hover {
+  background: var(--brand-danger-light);
+  color: var(--brand-danger);
+  border-color: #fca5a5;
+}
+
+/* --------------------------------------------------------------------------
+   2. Barra de Informações do Curso
+   -------------------------------------------------------------------------- */
+.course-info-ribbon {
+  background: var(--brand-primary-dark);
+  color: var(--white);
+  padding: 0.85rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.course-ribbon-title h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.course-meta-tags {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 0.82rem;
+}
+
+.meta-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--border-radius-sm);
+}
+
+.course-progress-block {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ribbon-progress-track {
+  width: 130px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.ribbon-progress-fill {
+  height: 100%;
+  background: var(--brand-secondary);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   3. Estrutura Principal (Menu + Conteúdo)
+   -------------------------------------------------------------------------- */
+.app-container {
+  display: flex;
+  flex: 1;
+  min-height: calc(100vh - var(--header-height) - 50px);
+}
+
+.app-sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  background: #ffffff;
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+  background: #f8fafc;
+  overflow-y: auto;
+  padding: 2.25rem 2.5rem 5rem 2.5rem;
+}
+
+.content-box-max {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   4. Rodapé Limpo RastreiaTEA
+   -------------------------------------------------------------------------- */
+.app-footer {
+  background: #ffffff;
+  border-top: 1px solid var(--border-color);
+  padding: 1.5rem 2rem;
+  margin-top: auto;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+@media (max-width: 850px) {
+  .app-container {
+    flex-direction: column;
+  }
+  .app-sidebar {
+    width: 100%;
+    min-width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .app-main {
+    padding: 1.5rem 1rem;
+  }
+  .app-header {
+    padding: 0 1rem;
+  }
+  .course-info-ribbon {
+    padding: 1rem;
+  }
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RastreiaTEA | Plataforma de Capacitação em Saúde Infantil</title>
+  
+  <meta name="description" content="Curso RastreiaTEA: Vigilância do Desenvolvimento Infantil e Rastreio Precoce do Transtorno do Espectro Autista para Profissionais de Saúde.">
+  <meta name="theme-color" content="#0d47a1">
+
+  <!-- Favicon SVG RastreiaTEA -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230d47a1%22 rx=%2218%22/><text y=%22.68em%22 x=%2250%25%22 font-size=%2244%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22>TEA</text></svg>">
+
+  <!-- CSS RastreiaTEA -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/modules.css">
+  <link rel="stylesheet" href="css/quizzes.css">
+</head>
+<body>
+
+  <!-- Cabeçalho Principal RastreiaTEA -->
+  <header class="app-header" role="banner">
+    <div class="header-brand-wrap" onclick="courseUI.navigateTo('welcome')" title="Página Inicial - RastreiaTEA">
+      <div class="brand-symbol">
+        <div class="symbol-box">TEA</div>
+        <div class="brand-titles">
+          <div class="title-main">Rastreia<span>TEA</span></div>
+          <div class="title-sub">Vigilância do Desenvolvimento & Rastreio Precoce</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Painel de Sessão do Usuário -->
+    <div class="header-user-panel" id="header-user-panel">
+      <!-- Injetado dinamicamente pelo ui.js -->
+    </div>
+  </header>
+
+  <!-- Barra de Informações do Curso -->
+  <section class="course-info-ribbon" id="course-info-ribbon" aria-label="Informações do Curso">
+    <div class="course-ribbon-title">
+      <h2>Módulo I: Vigilância do Desenvolvimento Infantil na APS</h2>
+    </div>
+
+    <div class="course-meta-tags">
+      <!-- Barra de Progresso do Curso -->
+      <div class="course-progress-block">
+        <span>Progresso:</span>
+        <div class="ribbon-progress-track">
+          <div class="ribbon-progress-fill" id="ribbon-progress-fill"></div>
+        </div>
+        <strong id="ribbon-progress-pct" style="color:#ffffff;">0%</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- Container Principal (Menu do Curso + Conteúdo) -->
+  <div class="app-container">
+    
+    <!-- Menu Lateral da Trilha de Aprendizagem -->
+    <aside class="app-sidebar" id="app-sidebar" role="navigation" aria-label="Menu do Curso">
+      <nav id="sidebar-nav-container">
+        <!-- Renderizado dinamicamente -->
+      </nav>
+    </aside>
+
+    <!-- Área de Conteúdo do Curso -->
+    <main class="app-main" id="app-main" role="main">
+      <div id="main-content-area">
+        <!-- Telas injetadas dinamicamente -->
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Rodapé RastreiaTEA -->
+  <footer class="app-footer" role="contentinfo">
+    <div class="footer-content">
+      <div>
+        <strong style="color:var(--brand-primary); font-size:0.9rem;">RastreiaTEA</strong> — Capacitação Profissional em Saúde da Criança
+        <div style="font-size:0.75rem; color:var(--gray-500); margin-top:0.25rem;">
+          Desenvolvido com foco no rastreio precoce do autismo e na qualificação da atenção à primeira infância.
+        </div>
+      </div>
+      <div style="font-size:0.75rem; color:var(--gray-400);">
+        Plataforma Didática RastreiaTEA
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast de Notificações -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

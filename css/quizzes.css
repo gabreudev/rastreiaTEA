@@ -1,0 +1,429 @@
+/* ==========================================================================
+   RastreiaTEA - Avaliações, Questionários e Certificado
+   Padrão Didático, Sem Emojis, com Critério de 70% e Painel Comparativo
+   ========================================================================== */
+
+/* Container Principal de Avaliação */
+.quiz-container {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: 2rem;
+  margin: 2rem 0;
+  box-shadow: var(--shadow-subtle);
+}
+
+.quiz-header {
+  border-bottom: 2px solid var(--gray-200);
+  padding-bottom: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.quiz-type-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 3px;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.quiz-type-badge.diagnostic {
+  background: var(--brand-primary-light);
+  color: var(--brand-primary-dark);
+}
+
+.quiz-type-badge.evaluative {
+  background: var(--brand-accent-light);
+  color: #92400e;
+}
+
+.quiz-header h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--brand-primary-dark);
+  line-height: 1.25;
+}
+
+.quiz-header p {
+  font-size: 0.92rem;
+  color: var(--gray-600);
+  margin-top: 0.4rem;
+}
+
+/* Item de Questão */
+.question-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: 1.5rem;
+  margin-bottom: 1.75rem;
+  transition: border-color 0.15s;
+}
+
+.question-card:hover {
+  border-color: #9ca3af;
+}
+
+.question-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.question-seq-badge {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--brand-primary-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.question-statement-text {
+  font-size: 0.95rem;
+  color: var(--gray-900);
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
+  white-space: pre-line;
+}
+
+/* Lista de Alternativas */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.option-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  background: var(--gray-50);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.option-label:hover {
+  background: var(--brand-primary-subtle);
+  border-color: #93c5fd;
+}
+
+.option-label.selected {
+  background: var(--brand-primary-light);
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 1px var(--brand-primary);
+}
+
+.radio-bullet {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--gray-400);
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.option-label.selected .radio-bullet {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary);
+}
+
+.option-label.selected .radio-bullet::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.option-label.correct-answer {
+  background: var(--brand-success-light) !important;
+  border-color: var(--brand-success) !important;
+}
+
+.option-label.wrong-answer {
+  background: var(--brand-danger-light) !important;
+  border-color: var(--brand-danger) !important;
+}
+
+.option-content {
+  font-size: 0.9rem;
+  color: var(--gray-800);
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* Feedback Comentado */
+.feedback-callout {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--border-radius-sm);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  border-left: 4px solid;
+}
+
+.feedback-callout.correct {
+  background: var(--brand-success-light);
+  border-left-color: var(--brand-success);
+  color: #166534;
+}
+
+.feedback-callout.incorrect {
+  background: var(--brand-danger-light);
+  border-left-color: var(--brand-danger);
+  color: #991b1b;
+}
+
+/* Banner de Resultado da Avaliação (Critério de 70%) */
+.eval-result-banner {
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: 1.75rem;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  background: #ffffff;
+  box-shadow: var(--shadow-subtle);
+}
+
+.eval-result-banner.passed {
+  border-left: 6px solid var(--brand-success);
+  background: #f0fdf4;
+}
+
+.eval-result-banner.failed {
+  border-left: 6px solid var(--brand-accent);
+  background: #fffbeb;
+}
+
+.eval-score-box {
+  width: 90px;
+  height: 90px;
+  min-width: 90px;
+  background: #ffffff;
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.eval-result-banner.passed .eval-score-box {
+  border-color: var(--brand-success);
+  color: #166534;
+}
+
+.eval-result-banner.failed .eval-score-box {
+  border-color: var(--brand-accent);
+  color: #92400e;
+}
+
+.eval-score-pct {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.eval-score-sub {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-top: 0.2rem;
+}
+
+.eval-result-details h4 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--brand-primary-dark);
+}
+
+.eval-result-details p {
+  font-size: 0.9rem;
+  color: var(--gray-700);
+  margin-top: 0.35rem;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Painel Comparativo de Evolução (Pré vs Pós)
+   -------------------------------------------------------------------------- */
+.evolution-report-container {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: 2rem;
+  margin: 2rem 0;
+  box-shadow: var(--shadow-subtle);
+}
+
+.evolution-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin: 1.75rem 0;
+}
+
+.kpi-card {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--border-radius-sm);
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.kpi-card.gain {
+  background: var(--brand-success-light);
+  border-color: #86efac;
+}
+
+.kpi-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--gray-600);
+  letter-spacing: 0.05em;
+}
+
+.kpi-val {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--gray-900);
+  margin: 0.35rem 0;
+  line-height: 1;
+}
+
+.kpi-card.gain .kpi-val {
+  color: #166534;
+}
+
+.kpi-sub {
+  font-size: 0.78rem;
+  color: var(--gray-500);
+}
+
+/* --------------------------------------------------------------------------
+   Certificado Oficial RastreiaTEA
+   -------------------------------------------------------------------------- */
+.certificate-official {
+  background: #ffffff;
+  border: 2px solid var(--brand-primary);
+  padding: 3.5rem 3rem;
+  margin: 2.5rem 0;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-family: 'Times New Roman', Times, serif;
+  color: #111827;
+}
+
+.cert-header {
+  text-align: center;
+  border-bottom: 2px solid var(--brand-primary);
+  padding-bottom: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.cert-inst-title {
+  font-family: var(--font-main);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--brand-primary-dark);
+}
+
+.cert-inst-sub {
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+  color: var(--gray-600);
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+
+.cert-main-heading {
+  font-family: var(--font-main);
+  font-size: 1.85rem;
+  font-weight: 800;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--brand-primary-dark);
+  letter-spacing: 0.06em;
+  margin: 1.5rem 0 2rem 0;
+}
+
+.cert-body-text {
+  font-size: 1.15rem;
+  line-height: 2;
+  text-align: justify;
+  margin-bottom: 2.5rem;
+}
+
+.cert-student-highlight {
+  font-family: var(--font-main);
+  font-weight: 800;
+  color: var(--brand-primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cert-signatures-grid {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--gray-300);
+  font-family: var(--font-main);
+}
+
+.cert-sig-block {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--gray-700);
+  line-height: 1.4;
+}
+
+.cert-auth-footer {
+  margin-top: 2rem;
+  padding: 0.75rem 1rem;
+  background: var(--gray-50);
+  border: 1px dashed var(--gray-300);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--gray-600);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .evolution-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .eval-result-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .certificate-official {
+    padding: 1.5rem;
+  }
+  .cert-signatures-grid {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}
