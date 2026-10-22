@@ -196,10 +196,10 @@ body {
   color: var(--gray-900);
 }
 
-.user-role-text {
+.user-email-text {
   font-size: 0.72rem;
-  color: var(--brand-primary);
-  font-weight: 600;
+  color: var(--gray-600);
+  font-weight: 500;
 }
 
 .btn-logout {

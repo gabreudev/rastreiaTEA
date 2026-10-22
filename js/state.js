@@ -3,8 +3,8 @@
  * Multi-usuário com persistência em localStorage
  */
 
-const STORAGE_KEY_USERS = "rastreiaTEA_users_v4";
-const STORAGE_KEY_SESSION = "rastreiaTEA_session_v4";
+const STORAGE_KEY_USERS = "rastreiaTEA_users_v5";
+const STORAGE_KEY_SESSION = "rastreiaTEA_session_v5";
 
 class AuthAndCourseState {
   constructor() {
@@ -15,13 +15,12 @@ class AuthAndCourseState {
   // Perfis pré-configurados para acesso rápido na demonstração
   getDefaultUsers() {
     return {
-      "juliana@rastreiatea.com": {
-        id: "juliana@rastreiatea.com",
-        name: "Juliana Mendes",
-        email: "juliana@rastreiatea.com",
+      "maisa@rastreiatea.com": {
+        id: "maisa@rastreiatea.com",
+        name: "maisa Lima",
+        email: "maisa@rastreiatea.com",
         password: "123",
-        role: "Enfermeira",
-        avatarInitials: "JM",
+        avatarInitials: "ML",
         progress: {
           preTest: {
             completed: false,
@@ -62,7 +61,6 @@ class AuthAndCourseState {
         name: "Dr. Carlos Fagundes",
         email: "carlos@rastreiatea.com",
         password: "123",
-        role: "Médico Pediatra",
         avatarInitials: "CF",
         progress: {
           preTest: {
@@ -126,9 +124,9 @@ class AuthAndCourseState {
 
   loadSession() {
     try {
-      return localStorage.getItem(STORAGE_KEY_SESSION) || "juliana@rastreiatea.com";
+      return localStorage.getItem(STORAGE_KEY_SESSION) || "Maisa@rastreiatea.com";
     } catch (e) {
-      return "juliana@rastreiatea.com";
+      return "Maisa@rastreiatea.com";
     }
   }
 
@@ -197,7 +195,6 @@ class AuthAndCourseState {
       name: userData.name,
       email: emailKey,
       password: userData.password || "123",
-      role: userData.role || "Profissional de Saúde",
       avatarInitials: initials,
       progress: {
         preTest: {

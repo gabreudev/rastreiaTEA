@@ -18,21 +18,29 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Listen to YouTube postMessage events to auto-detect video playback
+  // Detecção de clique no player incorporado do YouTube (window blur com mouse sobre o iframe)
+  window.addEventListener("blur", () => {
+    if (window.courseUI && window.courseUI.activeHoveredVideo) {
+      const { videoId, subtopicId } = window.courseUI.activeHoveredVideo;
+      window.courseUI.handleManualVideoConfirmation(videoId, subtopicId, "play");
+    }
+  });
+
+  // Escuta eventos postMessage da API do YouTube para detecção de reprodução
   window.addEventListener("message", (event) => {
     try {
       if (typeof event.data === "string") {
         const data = JSON.parse(event.data);
         if (data.event === "infoDelivery" && data.info) {
-          // playerState: 1 is PLAYING, 2 is PAUSED, 3 is BUFFERING
+          // playerState: 1 é PLAYING, 3 é BUFFERING
           if (data.info.playerState === 1 || data.info.playerState === 3) {
             Object.keys(COURSE_DATA.videos).forEach((vidId) => {
               const iframe = document.getElementById(`iframe-${vidId}`);
-              if (iframe && iframe.contentWindow === event.source) {
+              if (iframe && (iframe.contentWindow === event.source || (data.id && data.id === vidId))) {
                 const user = window.authAndCourseState.getCurrentUser();
                 if (user) {
                   const subtopicId = user.progress.currentSubtopicId;
-                  window.courseUI.handleManualVideoConfirmation(vidId, subtopicId);
+                  window.courseUI.handleManualVideoConfirmation(vidId, subtopicId, "play");
                 }
               }
             });
@@ -40,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
     } catch (e) {
-      // Non-json postMessage, safely ignore
+      // Ignora mensagens que não sejam JSON da API
     }
   });
 });

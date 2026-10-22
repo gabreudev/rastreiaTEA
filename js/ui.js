@@ -58,7 +58,7 @@ class CourseUI {
         <div class="user-initials-badge">${user.avatarInitials}</div>
         <div class="user-meta-info">
           <span class="user-name-text">${user.name}</span>
-          <span class="user-role-text">${user.role}</span>
+          <span class="user-email-text">${user.email}</span>
         </div>
       </div>
       <button class="btn-logout" onclick="courseUI.handleLogout()" title="Sair da plataforma">
@@ -121,7 +121,7 @@ class CourseUI {
       <form onsubmit="courseUI.handleLoginSubmit(event)">
         <div class="form-group">
           <label class="form-label" for="auth-identifier">E-mail ou Usuário:</label>
-          <input type="text" id="auth-identifier" class="form-input" placeholder="Ex: juliana@rastreiatea.com" required value="juliana@rastreiatea.com">
+          <input type="text" id="auth-identifier" class="form-input" placeholder="Ex: Maisa@rastreiatea.com" required value="Maisa@rastreiatea.com">
         </div>
 
         <div class="form-group">
@@ -138,11 +138,11 @@ class CourseUI {
       <div class="demo-credentials-box">
         <strong>Acesso Rápido para Demonstração:</strong>
         <div class="demo-btn-row">
-          <button type="button" class="demo-account-chip" onclick="courseUI.handleQuickLogin('juliana@rastreiatea.com')">
-            ${SVG_ICONS.user(12)} Juliana Mendes (Enfermeira)
+          <button type="button" class="demo-account-chip" onclick="courseUI.handleQuickLogin('Maisa@rastreiatea.com')">
+            ${SVG_ICONS.user(12)} Maisa Lima
           </button>
           <button type="button" class="demo-account-chip" onclick="courseUI.handleQuickLogin('carlos@rastreiatea.com')">
-            ${SVG_ICONS.user(12)} Dr. Carlos Fagundes (Médico)
+            ${SVG_ICONS.user(12)} Dr. Carlos Fagundes
           </button>
         </div>
         <div style="font-size:0.72rem; color:var(--gray-500); margin-top:0.4rem;">
@@ -163,21 +163,6 @@ class CourseUI {
         <div class="form-group">
           <label class="form-label" for="reg-email">E-mail:</label>
           <input type="email" id="reg-email" class="form-input" placeholder="seuemail@exemplo.com" required>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="reg-role">Profissão / Área de Atuação:</label>
-          <select id="reg-role" class="form-input" required>
-            <option value="Enfermeiro(a)">Enfermeiro(a)</option>
-            <option value="Médico(a)">Médico(a)</option>
-            <option value="Pediatra">Pediatra</option>
-            <option value="Psicólogo(a)">Psicólogo(a)</option>
-            <option value="Fonoaudiólogo(a)">Fonoaudiólogo(a)</option>
-            <option value="Terapeuta Ocupacional">Terapeuta Ocupacional</option>
-            <option value="Educador(a) / Cuidador(a)">Educador(a) / Cuidador(a)</option>
-            <option value="Estudante">Estudante</option>
-            <option value="Outro Profissional de Saúde">Outro Profissional de Saúde</option>
-          </select>
         </div>
 
         <div class="form-group">
@@ -220,7 +205,6 @@ class CourseUI {
     const data = {
       name: document.getElementById("reg-name").value,
       email: document.getElementById("reg-email").value,
-      role: document.getElementById("reg-role").value,
       password: document.getElementById("reg-password") ? document.getElementById("reg-password").value : "123"
     };
 
@@ -296,16 +280,6 @@ class CourseUI {
       const isActive = currentSubId === sub.id;
       const isLocked = !user.progress.preTest.completed && sub.id !== 'sub-1-1' ? true : !subState.unlocked && idx > 0;
 
-      let videoBadge = '';
-      if (sub.hasVideo && sub.videoIds) {
-        const allWatched = sub.videoIds.every(vid => window.authAndCourseState.isVideoOpened(vid));
-        if (allWatched) {
-          videoBadge = `<span class="nav-item-badge badge-video-watched" style="display:inline-flex; align-items:center; gap:0.2rem;">${SVG_ICONS.check(10, '#166534')} Vídeo Visto</span>`;
-        } else {
-          videoBadge = `<span class="nav-item-badge badge-video-obligatory" style="display:inline-flex; align-items:center; gap:0.2rem;">${SVG_ICONS.video(10, '#92400e')} Vídeo Obrigatório</span>`;
-        }
-      }
-
       html += `
         <div class="nav-item ${isActive ? 'active' : ''} ${subState.completed ? 'completed' : ''} ${isLocked ? 'locked' : ''}"
              onclick="${isLocked ? `courseUI.showToast('Conclua os subtópicos anteriores para desbloquear.', 'warning')` : `courseUI.navigateTo('${sub.id}')`}">
@@ -316,7 +290,6 @@ class CourseUI {
             </div>
             <div style="display:flex; align-items:center; justify-content:space-between; margin-top:0.15rem;">
               <span style="font-size:0.68rem; color:var(--gray-500); display:inline-flex; align-items:center; gap:0.25rem;">${SVG_ICONS.clock(11)} ${sub.duration}</span>
-              ${videoBadge}
             </div>
           </div>
         </div>
@@ -428,7 +401,7 @@ class CourseUI {
           </p>
           <p style="margin-top:0.5rem;">
             O curso inicia com um <strong>Questionário Diagnóstico</strong> para averiguar o saber-fazer inicial antes do acesso ao material didático. 
-            <strong>Suas respostas serão salvas na sua conta sem revelar erros ou acertos neste momento</strong>. Ao final de todos os módulos, você refará as questões no Pós-Teste para saber exatamente o quanto evoluiu!
+            Ao enviar, você saberá <strong>quantas e quais questões acertou</strong>, guardando a revelação das respostas corretas para a avaliação comparativa no Pós-Teste!
           </p>
         </div>
 
@@ -467,34 +440,90 @@ class CourseUI {
         <div class="box-instrucional box-atencao">
           <div class="box-instrucional-header">
             ${SVG_ICONS.alertTriangle(16, '#92400e')}
-            <span>Aviso sobre a Avaliação Diagnóstica</span>
+            <span>Sobre a Avaliação Diagnóstica</span>
           </div>
           <p>
-            As respostas a este questionário servem como parâmetro inicial para o seu perfil. 
-            <strong>Os erros e acertos não serão mostrados agora</strong>. Suas respostas serão guardadas em sua conta para que, ao final de todos os módulos, você possa refazer e saber exatamente o quanto evoluiu.
+            As respostas servem como parâmetro inicial do seu conhecimento prévio. 
+            Ao enviar, você verá <strong>quantas e quais questões acertou</strong>, mas <strong>sem a revelação da resposta correta das que errou</strong>, para que possa assimilar os conteúdos nos módulos e reavaliar seu aprendizado no Pós-Teste final.
           </p>
         </div>
     `;
 
     if (state.completed) {
+      const pct = Math.round((state.score / preTestData.questions.length) * 100);
+
       html += `
-        <div class="quiz-container" style="text-align:center; padding:3rem 2rem;">
-          <div style="width:54px; height:54px; border-radius:50%; background:var(--brand-success-light); color:#166534; display:flex; align-items:center; justify-content:center; margin:0 auto 1.25rem auto;">
-            ${SVG_ICONS.checkCircle(32, '#166534')}
+        <div class="eval-result-banner ${pct >= 70 ? 'passed' : 'failed'}" style="margin-bottom:2rem;">
+          <div class="eval-score-box">
+            <span class="eval-score-pct">${pct}%</span>
+            <span class="eval-score-sub">${state.score} de ${preTestData.questions.length} Acertos</span>
           </div>
-          <h3 style="font-size:1.4rem; color:var(--brand-primary-dark); font-weight:800;">Questionário Diagnóstico Concluído e Salvo!</h3>
-          <p style="font-size:0.95rem; color:var(--gray-600); max-width:600px; margin:0.75rem auto 1.75rem auto; line-height:1.6;">
-            Suas respostas foram salvas na sua conta. O gabarito e o comparativo de desempenho serão apresentados ao final do curso.
-          </p>
-          <button class="btn-action btn-action-primary" onclick="courseUI.navigateTo('sub-1-1')" style="display:inline-flex; align-items:center; gap:0.5rem;">
-            <span>Avançar para o Subtópico 1.1: Importância dos Primeiros Anos</span>
-            ${SVG_ICONS.arrowRight(14)}
-          </button>
+          <div class="eval-result-details">
+            <h4>Diagnóstico Inicial Registrado com Sucesso!</h4>
+            <p>
+              Você acertou <strong>${state.score} de ${preTestData.questions.length} questões (${pct}%)</strong>.
+            </p>
+            <p style="font-size:0.85rem; color:var(--gray-600); margin-top:0.35rem;">
+              Abaixo você confere quais questões acertou. A resposta correta das que você errou não é exibida agora para que você possa aprender ao longo das aulas e refazer a avaliação no Pós-Teste!
+            </p>
+            <div style="margin-top:1.25rem;">
+              <button class="btn-action btn-action-primary" onclick="courseUI.navigateTo('sub-1-1')" style="display:inline-flex; align-items:center; gap:0.5rem; font-size:0.95rem; padding:0.65rem 1.25rem;">
+                <span>Continuar para o Subtópico 1.1: Importância dos Primeiros Anos</span>
+                ${SVG_ICONS.arrowRight(14)}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-size:1.15rem; font-weight:700; color:var(--brand-primary-dark); margin-bottom:1rem;">
+          Desempenho por Questão
+        </h3>
+
+        <div class="quiz-container">
+      `;
+
+      preTestData.questions.forEach((q) => {
+        const userAnswer = state.answers ? state.answers[q.id] : null;
+        const isCorrect = userAnswer === q.correctAnswer;
+        const userSelectedOption = q.options.find(opt => opt.value === userAnswer);
+
+        html += `
+          <div class="question-card" style="border-left: 4px solid ${isCorrect ? '#166534' : 'var(--brand-danger)'}; margin-bottom:1.25rem;">
+            <div class="question-top-bar">
+              <span class="question-seq-badge">Questão ${q.number} de ${preTestData.questions.length}</span>
+              <span style="font-size:0.82rem; font-weight:700; color:${isCorrect ? '#166534' : 'var(--brand-danger)'}; display:flex; align-items:center; gap:0.35rem;">
+                ${isCorrect ? `${SVG_ICONS.check(13, '#166534')} Você Acertou` : `${SVG_ICONS.cross(13, 'var(--brand-danger)')} Você Errou`}
+              </span>
+            </div>
+
+            <div class="question-statement-text">${q.statement}</div>
+
+            <div style="margin-top:1rem; padding:0.85rem 1rem; background:${isCorrect ? 'var(--brand-success-light)' : 'var(--brand-danger-light)'}; border-radius:var(--border-radius-sm); font-size:0.88rem; color:${isCorrect ? '#166534' : '#991b1b'};">
+              <strong>Sua resposta:</strong> ${userSelectedOption ? userSelectedOption.label : 'Não respondida'} 
+              — <em>${isCorrect ? 'Correta' : 'Incorreta'}</em>
+            </div>
+
+            ${!isCorrect ? `
+              <div style="margin-top:0.65rem; font-size:0.8rem; color:var(--gray-600); font-style:italic;">
+                * A resposta correta desta questão será apresentada apenas no Pós-Teste ao final do curso.
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      html += `
+          <div style="display:flex; justify-content:flex-end; margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border-color);">
+            <button class="btn-action btn-action-primary" onclick="courseUI.navigateTo('sub-1-1')" style="display:inline-flex; align-items:center; gap:0.5rem; font-size:0.95rem; padding:0.65rem 1.25rem;">
+              <span>Continuar para o Subtópico 1.1: Importância dos Primeiros Anos</span>
+              ${SVG_ICONS.arrowRight(14)}
+            </button>
+          </div>
         </div>
       `;
     } else {
       html += `
-        <form class="quiz-container" onsubmit="courseUI.handlePreTestSubmit(event)">
+        <form class="quiz-container" novalidate onsubmit="courseUI.handlePreTestSubmit(event)">
       `;
 
       preTestData.questions.forEach((q) => {
@@ -510,8 +539,8 @@ class CourseUI {
 
         q.options.forEach((opt) => {
           html += `
-            <label class="option-label" onclick="courseUI.handleSelectOption(this)">
-              <input type="radio" name="${q.id}" value="${opt.value}" required style="display:none;">
+            <label class="option-label" onclick="courseUI.handleSelectOption(this, event)">
+              <input type="radio" name="${q.id}" value="${opt.value}" style="position:absolute; opacity:0; width:0; height:0; pointer-events:none;">
               <div class="radio-bullet"></div>
               <div class="option-content">${opt.label}</div>
             </label>
@@ -523,7 +552,7 @@ class CourseUI {
 
       html += `
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border-color); flex-wrap:wrap; gap:1rem;">
-            <span style="font-size:0.8rem; color:var(--gray-500);">Todas as 5 questões são obrigatórias.</span>
+            <span style="font-size:0.8rem; color:var(--gray-500);">Todas as 5 questões são obrigatórias para o diagnóstico.</span>
             <button type="submit" class="btn-action btn-action-primary" style="display:flex; align-items:center; gap:0.5rem;">
               <span>Salvar Respostas e Iniciar Módulo I</span>
               ${SVG_ICONS.arrowRight(14)}
@@ -537,12 +566,18 @@ class CourseUI {
     this.mainContainer.innerHTML = html;
   }
 
-  handleSelectOption(labelEl) {
+  handleSelectOption(labelEl, event) {
+    if (event && event.target && event.target.tagName === 'INPUT') {
+      return;
+    }
     const parentList = labelEl.closest(".options-list");
+    if (!parentList) return;
     parentList.querySelectorAll(".option-label").forEach(l => l.classList.remove("selected"));
     labelEl.classList.add("selected");
     const radio = labelEl.querySelector("input[type='radio']");
-    if (radio) radio.checked = true;
+    if (radio) {
+      radio.checked = true;
+    }
   }
 
   handlePreTestSubmit(e) {
@@ -551,15 +586,38 @@ class CourseUI {
     const formData = new FormData(form);
     const answers = {};
 
-    COURSE_DATA.preTest.questions.forEach(q => {
-      answers[q.id] = formData.get(q.id);
+    const questions = COURSE_DATA.preTest.questions;
+    let firstMissing = null;
+
+    questions.forEach(q => {
+      const val = formData.get(q.id);
+      if (!val) {
+        if (!firstMissing) firstMissing = q;
+      } else {
+        answers[q.id] = val;
+      }
     });
 
+    if (firstMissing) {
+      this.showToast(`Por favor, responda à Questão ${firstMissing.number} antes de continuar.`, "warning");
+      const card = document.getElementById(`pre-q-${firstMissing.id}`);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.style.transition = "box-shadow 0.3s";
+        card.style.boxShadow = "0 0 0 3px var(--brand-accent)";
+        setTimeout(() => { if (card) card.style.boxShadow = "none"; }, 2500);
+      }
+      return;
+    }
+
     window.authAndCourseState.submitPreTest(answers);
-    this.showToast("Diagnóstico salvo com sucesso na sua conta.", "success");
+    this.showToast("Diagnóstico inicial salvo com sucesso!", "success");
     this.renderSidebar();
     this.updateCourseRibbon();
     this.renderPreTest();
+    if (typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
   // --------------------------------------------------------------------------
@@ -754,32 +812,25 @@ class CourseUI {
 
           <div class="age-tabs-container">
             ${COURSE_DATA.milestones.map((m, idx) => `
-              <button class="age-tab-btn ${idx === 3 ? 'active' : ''}" onclick="courseUI.handleSelectAgeTab(${idx})">
+              <button class="age-tab-btn ${idx === 0 ? 'active' : ''}" onclick="courseUI.handleSelectAgeTab(${idx})">
                 ${m.ageGroup}
               </button>
             `).join('')}
           </div>
 
           <div id="age-tab-content-area">
-            <!-- Dinâmico -->
+            ${this.getMilestoneContentHtml(COURSE_DATA.milestones[0])}
           </div>
         </div>
       </div>
     `;
   }
 
-  handleSelectAgeTab(index) {
-    const data = COURSE_DATA.milestones[index];
-    if (!data) return;
-
-    document.querySelectorAll(".age-tab-btn").forEach((b, i) => b.classList.toggle("active", i === index));
-
-    const container = document.getElementById("age-tab-content-area");
-    if (!container) return;
-
-    container.innerHTML = `
+  getMilestoneContentHtml(data) {
+    if (!data) return '';
+    return `
       <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:var(--border-radius-sm); padding:1.25rem;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; border-bottom:1px solid var(--gray-200); padding-bottom:0.5rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; border-bottom:1px solid var(--gray-200); padding-bottom:0.5rem; flex-wrap:wrap; gap:0.5rem;">
           <strong style="font-size:1.1rem; color:var(--brand-primary-dark);">${data.ageGroup}</strong>
           <span style="font-size:0.78rem; font-weight:700; color:#166534; background:var(--brand-success-light); padding:0.2rem 0.6rem; border-radius:3px;">${data.tag}</span>
         </div>
@@ -807,6 +858,18 @@ class CourseUI {
         </div>
       </div>
     `;
+  }
+
+  handleSelectAgeTab(index) {
+    const data = COURSE_DATA.milestones[index];
+    if (!data) return;
+
+    document.querySelectorAll(".age-tab-btn").forEach((b, i) => b.classList.toggle("active", i === index));
+
+    const container = document.getElementById("age-tab-content-area");
+    if (!container) return;
+
+    container.innerHTML = this.getMilestoneContentHtml(data);
   }
 
   // Subtópico 1.3
@@ -999,7 +1062,6 @@ class CourseUI {
       id: videoId,
       title: "Vídeo Educativo",
       author: "Fundação Maria Cecília Souto Vidigal",
-      duration: "04:30 min",
       description: "Conteúdo complementar sobre neurodesenvolvimento e primeira infância."
     };
 
@@ -1010,10 +1072,10 @@ class CourseUI {
         <div class="video-meta-top">
           <div>
             <div class="video-title-text">${video.title}</div>
-            <div class="video-source-text">Fonte: ${video.author} • Duração: ${video.duration}</div>
+            <div class="video-source-text">Fonte: ${video.author}</div>
           </div>
-          <span class="video-status-indicator ${isWatched ? 'completed' : 'pending'}" id="v-status-${videoId}">
-            ${isWatched ? `${SVG_ICONS.check(12, '#166534')} Vídeo Visualizado` : `${SVG_ICONS.video(12, '#92400e')} Obrigatório Abrir para Avançar`}
+          <span class="video-status-indicator ${isWatched ? 'completed' : ''}" id="v-status-${videoId}">
+            ${isWatched ? `${SVG_ICONS.check(12, '#166534')} Vídeo Visualizado` : `${SVG_ICONS.video(12, 'var(--brand-primary)')} Conteúdo em Vídeo`}
           </span>
         </div>
 
@@ -1021,34 +1083,58 @@ class CourseUI {
           ${video.description}
         </p>
 
-        <div class="video-frame-box">
+        <div class="video-frame-box"
+             onmouseenter="courseUI.onVideoHover('${videoId}', '${subtopicId}')"
+             onmouseleave="courseUI.onVideoLeave()">
           <iframe 
             id="iframe-${videoId}"
-            src="https://www.youtube.com/embed/${videoId}?enablejsapi=1&rel=0" 
+            src="https://www.youtube-nocookie.com/embed/${videoId}?enablejsapi=1&rel=0" 
             title="${video.title}" 
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
             allowfullscreen>
           </iframe>
         </div>
 
         <div class="video-action-bar">
-          <span>
-            ${isWatched 
-              ? 'Status: Vídeo visualizado! Requisito preenchido com sucesso.' 
-              : 'Atenção: É necessário pelo menos abrir/iniciar o vídeo para habilitar o avanço.'}
+          <span style="font-size:0.82rem; color:var(--gray-600);" id="v-note-${videoId}">
+            ${isWatched
+        ? '✓ Visualização registrada'
+        : 'Clique no play para assistir aqui ou acesse direto na plataforma:'}
           </span>
-          <button class="btn-action btn-action-secondary" onclick="courseUI.handleManualVideoConfirmation('${videoId}', '${subtopicId}')" style="display:inline-flex; align-items:center; gap:0.4rem;">
-            ${isWatched ? `${SVG_ICONS.check(12)} Visualizado` : `${SVG_ICONS.play(11)} Abrir / Confirmar Visualização`}
-          </button>
+          <div>
+            <a 
+              href="https://www.youtube.com/watch?v=${videoId}" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="btn-action btn-action-primary" 
+              onclick="courseUI.handleManualVideoConfirmation('${videoId}', '${subtopicId}', 'external')"
+              style="display:inline-flex; align-items:center; gap:0.4rem; text-decoration:none; font-size:0.82rem; padding:0.45rem 0.85rem;">
+              ${SVG_ICONS.externalLink(12)}
+              <span>Abrir no YouTube</span>
+            </a>
+          </div>
         </div>
       </div>
     `;
   }
 
-  handleManualVideoConfirmation(videoId, subtopicId) {
+  onVideoHover(videoId, subtopicId) {
+    this.activeHoveredVideo = { videoId, subtopicId };
+  }
+
+  onVideoLeave() {
+    this.activeHoveredVideo = null;
+  }
+
+  handleManualVideoConfirmation(videoId, subtopicId, source = "play") {
     const isNew = window.authAndCourseState.markVideoOpened(videoId);
     if (isNew) {
-      this.showToast("Vídeo aberto com sucesso! Requisito cumprido.", "success");
+      if (source === "play") {
+        this.showToast("Reprodução iniciada! Vídeo marcado como assistido.", "success");
+      } else if (source === "external") {
+        this.showToast("Vídeo aberto no YouTube! Marcado como assistido.", "success");
+      }
     }
 
     const badge = document.getElementById(`v-status-${videoId}`);
@@ -1059,6 +1145,9 @@ class CourseUI {
 
     const box = document.getElementById(`video-box-${videoId}`);
     if (box) box.classList.add("watched");
+
+    const note = document.getElementById(`v-note-${videoId}`);
+    if (note) note.textContent = "✓ Visualização registrada";
 
     this.updateSubtopicAdvanceButton(subtopicId);
     this.renderSidebar();
@@ -1090,9 +1179,9 @@ class CourseUI {
         </div>
 
         <div style="font-size:0.82rem; color:var(--gray-600);">
-          ${subtopic.hasVideo && !canAdvance 
-            ? `<span style="color:var(--brand-accent); font-weight:700; display:inline-flex; align-items:center; gap:0.3rem;">${SVG_ICONS.alertTriangle(14, 'var(--brand-accent)')} Abra o vídeo acima para avançar.</span>` 
-            : `Subtópico ${subtopic.number} de ${mod1.subtopics.length}`}
+          ${subtopic.hasVideo && !canAdvance
+        ? `<span style="color:var(--brand-accent); font-weight:700; display:inline-flex; align-items:center; gap:0.3rem;">${SVG_ICONS.alertTriangle(14, 'var(--brand-accent)')} Abra o vídeo acima para avançar.</span>`
+        : `Subtópico ${subtopic.number} de ${mod1.subtopics.length}`}
         </div>
 
         <div>
@@ -1170,13 +1259,13 @@ class CourseUI {
             <h4>${quizState.passed ? 'Parabéns! Você foi aprovado(a) no Módulo I!' : 'Você não atingiu os 70% necessários.'}</h4>
             <p>
               ${quizState.passed
-                ? `Você acertou <strong>${quizState.score} de ${quiz.questions.length} questões (${quizState.percentage}%)</strong>! O Módulo I foi concluído com sucesso e você já pode fazer o Pós-Teste comparativo.`
-                : `Você acertou <strong>${quizState.score} de ${quiz.questions.length} questões (${quizState.percentage}%)</strong>. É necessário atingir ao menos 70% para passar. Veja os comentários abaixo e refaça o questionário.`}
+          ? `Você acertou <strong>${quizState.score} de ${quiz.questions.length} questões (${quizState.percentage}%)</strong>! O Módulo I foi concluído com sucesso e você já pode fazer o Pós-Teste comparativo.`
+          : `Você acertou <strong>${quizState.score} de ${quiz.questions.length} questões (${quizState.percentage}%)</strong>. É necessário atingir ao menos 70% para passar.`}
             </p>
-            <div style="margin-top:1rem;">
+            <div style="margin-top:1.25rem;">
               ${!quizState.passed ? `
-                <button class="btn-action btn-action-primary" onclick="courseUI.handleRetryModuleQuiz()">
-                  Refazer Questionário do Módulo I
+                <button class="btn-action btn-action-primary" onclick="courseUI.handleRetryModuleQuiz()" style="display:inline-flex; align-items:center; gap:0.5rem;">
+                  <span>Refazer Questionário do Módulo I</span>
                 </button>
               ` : `
                 <button class="btn-action btn-action-success" onclick="courseUI.navigateTo('posttest')" style="display:inline-flex; align-items:center; gap:0.5rem;">
@@ -1188,75 +1277,47 @@ class CourseUI {
           </div>
         </div>
       `;
-    }
-
-    html += `
-      <form class="quiz-container" onsubmit="courseUI.handleModuleQuizSubmit(event)">
-    `;
-
-    quiz.questions.forEach((q) => {
-      const userAnswer = quizState.answers ? quizState.answers[q.id] : null;
-      const isAnswered = userAnswer !== undefined && userAnswer !== null;
-      const isCorrect = isAnswered && userAnswer === q.correctAnswer;
-
+    } else {
       html += `
-        <div class="question-card" id="m1-q-${q.id}">
-          <div class="question-top-bar">
-            <span class="question-seq-badge">Afirmação ${q.number} de ${quiz.questions.length}</span>
-            ${quizState.completed ? `
-              <span style="font-size:0.75rem; font-weight:700; color:${isCorrect ? '#166534' : 'var(--brand-danger)'}; display:flex; align-items:center; gap:0.25rem;">
-                ${isCorrect ? `${SVG_ICONS.check(13, '#166534')} Resposta Correta` : `${SVG_ICONS.cross(13, 'var(--brand-danger)')} Resposta Incorreta`}
-              </span>
-            ` : ''}
-          </div>
-          <div class="question-statement-text">${q.statement}</div>
-          <div class="options-list">
+        <form class="quiz-container" onsubmit="courseUI.handleModuleQuizSubmit(event)">
       `;
 
-      q.options.forEach((opt) => {
-        let labelClass = "";
-        const isSelected = userAnswer === opt.value;
-        if (isSelected) labelClass += " selected";
-        if (quizState.completed) {
-          if (opt.value === q.correctAnswer) labelClass += " correct-answer";
-          if (isSelected && opt.value !== q.correctAnswer) labelClass += " wrong-answer";
-        }
-
+      quiz.questions.forEach((q) => {
         html += `
-          <label class="option-label ${labelClass}" onclick="${quizState.completed ? '' : 'courseUI.handleSelectOption(this)'}">
-            <input type="radio" name="${q.id}" value="${opt.value}" ${isSelected ? 'checked' : ''} ${quizState.completed ? 'disabled' : ''} required style="display:none;">
-            <div class="radio-bullet"></div>
-            <div class="option-content">${opt.label}</div>
-          </label>
+          <div class="question-card" id="m1-q-${q.id}">
+            <div class="question-top-bar">
+              <span class="question-seq-badge">Afirmação ${q.number} de ${quiz.questions.length}</span>
+            </div>
+            <div class="question-statement-text">${q.statement}</div>
+            <div class="options-list">
         `;
+
+        q.options.forEach((opt) => {
+          html += `
+            <label class="option-label" onclick="courseUI.handleSelectOption(this)">
+              <input type="radio" name="${q.id}" value="${opt.value}" required style="display:none;">
+              <div class="radio-bullet"></div>
+              <div class="option-content">${opt.label}</div>
+            </label>
+          `;
+        });
+
+        html += `</div></div>`;
       });
 
-      html += `</div>`;
-
-      if (quizState.completed) {
-        html += `
-          <div class="feedback-callout ${isCorrect ? 'correct' : 'incorrect'}">
-            <strong>Comentário:</strong> ${q.feedback}
-          </div>
-        `;
-      }
-
-      html += `</div>`;
-    });
-
-    if (!quizState.completed) {
       html += `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border-color); flex-wrap:wrap; gap:1rem;">
-          <span style="font-size:0.8rem; color:var(--gray-500);">Critério de aprovação: 70% de acertos.</span>
-          <button type="submit" class="btn-action btn-action-primary" style="display:flex; align-items:center; gap:0.5rem;">
-            <span>Enviar Questionário</span>
-            ${SVG_ICONS.arrowRight(14)}
-          </button>
-        </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border-color); flex-wrap:wrap; gap:1rem;">
+            <span style="font-size:0.8rem; color:var(--gray-500);">Critério de aprovação: 70% de acertos.</span>
+            <button type="submit" class="btn-action btn-action-primary" style="display:flex; align-items:center; gap:0.5rem;">
+              <span>Enviar Questionário</span>
+              ${SVG_ICONS.arrowRight(14)}
+            </button>
+          </div>
+        </form>
       `;
     }
 
-    html += `</form></div>`;
+    html += `</div>`;
     this.mainContainer.innerHTML = html;
   }
 
@@ -1280,6 +1341,9 @@ class CourseUI {
     this.renderSidebar();
     this.updateCourseRibbon();
     this.renderModule1Quiz();
+    if (typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
   handleRetryModuleQuiz() {
@@ -1444,7 +1508,7 @@ class CourseUI {
           <h2 class="cert-main-heading">Certificado de Conclusão</h2>
 
           <div class="cert-body-text">
-            Certificamos que <strong><span class="cert-student-highlight">${user.name}</span></strong> (${user.role}) concluiu o módulo <strong>RastreiaTEA: Vigilância do Desenvolvimento Infantil na Atenção Primária (Módulo I)</strong>, obtendo aproveitamento final de <strong>${report.finalPercent}%</strong> no teste avaliativo e demonstrando evolução pedagógica na plataforma RastreiaTEA, em <strong>${new Date().toLocaleDateString('pt-BR')}</strong>.
+            Certificamos que <strong><span class="cert-student-highlight">${user.name}</span></strong> concluiu o módulo <strong>RastreiaTEA: Vigilância do Desenvolvimento Infantil na Atenção Primária (Módulo I)</strong>, obtendo aproveitamento final de <strong>${report.finalPercent}%</strong> no teste avaliativo e demonstrando evolução pedagógica na plataforma RastreiaTEA, em <strong>${new Date().toLocaleDateString('pt-BR')}</strong>.
           </div>
 
           <div class="cert-signatures-grid">
@@ -1480,7 +1544,7 @@ class CourseUI {
     const user = window.authAndCourseState.getCurrentUser();
     if (!user) return;
 
-    alert(`Dados do Usuário (RastreiaTEA):\n\nNome: ${user.name}\nE-mail: ${user.email}\nProfissão: ${user.role}`);
+    alert(`Dados do Usuário (RastreiaTEA):\n\nNome: ${user.name}\nE-mail: ${user.email}`);
   }
 
   showToast(message, type = "info") {
