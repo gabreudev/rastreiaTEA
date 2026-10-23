@@ -433,7 +433,7 @@ class CourseUI {
             <tr>
               <td style="font-weight:700; color:var(--brand-primary);">Metodologia Didática:</td>
               <td>
-                Diagnóstico prévio sem exibição de erros, videoaulas integradas com abertura obrigatória, análise de casos cotidianos e pós-teste de evolução pedagógica.
+                Questionário diagnóstico prévio, videoaulas integradas com visualização obrigatória, análise de casos cotidianos e pós-teste de evolução pedagógica.
               </td>
             </tr>
           </tbody>

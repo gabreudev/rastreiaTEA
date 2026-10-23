@@ -17,7 +17,7 @@ class AuthAndCourseState {
     return {
       "maisa@rastreiatea.com": {
         id: "maisa@rastreiatea.com",
-        name: "maisa Lima",
+        name: "Maisa Lima",
         email: "maisa@rastreiatea.com",
         password: "123",
         avatarInitials: "ML",
