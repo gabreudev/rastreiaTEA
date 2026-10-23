@@ -28,6 +28,24 @@ class CourseUI {
     this.mobileToggleBtn = document.getElementById("mobile-menu-toggle-btn");
     this.sidebarBackdrop = document.getElementById("sidebar-backdrop");
 
+    if (!this._globalListenersBound) {
+      document.addEventListener("click", (e) => {
+        const dropdownWrapper = document.getElementById("user-dropdown-wrapper");
+        if (dropdownWrapper && !dropdownWrapper.contains(e.target)) {
+          this.closeUserDropdown();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          this.closeUserDropdown();
+          this.closeSettingsModal();
+          this.closeMobileSidebar();
+        }
+      });
+      this._globalListenersBound = true;
+    }
+
     if (!window.authAndCourseState.isLoggedIn()) {
       this.renderLoginScreen();
     } else {
@@ -81,17 +99,43 @@ class CourseUI {
     if (!this.headerUserPanel || !user) return;
 
     this.headerUserPanel.innerHTML = `
-      <div class="user-session-card" title="Dados do Usuário" onclick="courseUI.openUserDetailsModal()">
-        <div class="user-initials-badge">${user.avatarInitials}</div>
-        <div class="user-meta-info">
-          <span class="user-name-text">${user.name}</span>
-          <span class="user-email-text">${user.email}</span>
+      <div class="user-dropdown-wrapper" id="user-dropdown-wrapper">
+        <button class="user-session-card" id="user-session-btn" onclick="courseUI.toggleUserDropdown(event)" aria-haspopup="true" aria-expanded="false" title="Opções de Usuário">
+          <div class="user-initials-badge">${user.avatarInitials}</div>
+          <div class="user-meta-info">
+            <span class="user-name-text">${user.name}</span>
+            <span class="user-email-text">${user.email}</span>
+          </div>
+          <span class="user-dropdown-chevron">${SVG_ICONS.chevronDown(14, 'var(--gray-500)')}</span>
+        </button>
+
+        <div class="user-dropdown-menu" id="user-dropdown-menu" role="menu" aria-label="Menu do Usuário">
+          <div class="dropdown-user-header">
+            <div class="user-initials-badge badge-lg">${user.avatarInitials}</div>
+            <div class="dropdown-user-details">
+              <div class="dropdown-user-name">${user.name}</div>
+              <div class="dropdown-user-email">${user.email}</div>
+              <div class="dropdown-user-role">Profissional de Saúde (APS)</div>
+            </div>
+          </div>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item" role="menuitem" onclick="courseUI.openSettingsModal(); courseUI.closeUserDropdown();">
+            <span class="dropdown-item-icon">${SVG_ICONS.settings(16, 'var(--brand-primary)')}</span>
+            <div class="dropdown-item-content">
+              <span class="dropdown-item-title">Configurações</span>
+              <span class="dropdown-item-desc">Preferências da conta</span>
+            </div>
+            <span class="badge-tag">Em breve</span>
+          </button>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item dropdown-item-danger" role="menuitem" onclick="courseUI.closeUserDropdown(); courseUI.handleLogout();">
+            <span class="dropdown-item-icon">${SVG_ICONS.logOut(16, 'var(--brand-danger)')}</span>
+            <div class="dropdown-item-content">
+              <span class="dropdown-item-title">Sair da Plataforma</span>
+            </div>
+          </button>
         </div>
       </div>
-      <button class="btn-logout" onclick="courseUI.handleLogout()" title="Sair da plataforma">
-        ${SVG_ICONS.logOut(14)}
-        <span>Sair</span>
-      </button>
     `;
   }
 
@@ -247,8 +291,11 @@ class CourseUI {
   }
 
   handleLogout() {
+    this.closeUserDropdown();
+    this.closeMobileSidebar();
+    this.closeSettingsModal();
     window.authAndCourseState.logout();
-    this.showToast("Sessão encerrada.", "info");
+    this.showToast("Sessão encerrada com sucesso.", "info");
     this.renderLoginScreen();
   }
 
@@ -274,12 +321,30 @@ class CourseUI {
         <div class="sidebar-subheading">Trilha Pedagógica RastreiaTEA</div>
       </div>
 
-      <div class="sidebar-user-box" onclick="courseUI.openUserDetailsModal()" title="Ver dados do usuário">
+      <div class="sidebar-user-box" onclick="courseUI.toggleSidebarUserMenu(event)" title="Opções do Usuário">
         <div class="user-initials-badge">${user.avatarInitials}</div>
         <div class="sidebar-user-info">
           <span class="user-name">${user.name}</span>
           <span class="user-email">${user.email}</span>
         </div>
+        <span class="sidebar-user-chevron">${SVG_ICONS.chevronDown(14, 'var(--gray-500)')}</span>
+      </div>
+      <div class="sidebar-user-dropdown" id="sidebar-user-dropdown" style="display:none;">
+        <button class="dropdown-item" onclick="courseUI.closeMobileSidebar(); courseUI.openSettingsModal();">
+          <span class="dropdown-item-icon">${SVG_ICONS.settings(16, 'var(--brand-primary)')}</span>
+          <div class="dropdown-item-content">
+            <span class="dropdown-item-title">Configurações</span>
+            <span class="dropdown-item-desc">Preferências da conta</span>
+          </div>
+          <span class="badge-tag">Em breve</span>
+        </button>
+        <div class="dropdown-divider"></div>
+        <button class="dropdown-item dropdown-item-danger" onclick="courseUI.closeMobileSidebar(); courseUI.handleLogout();">
+          <span class="dropdown-item-icon">${SVG_ICONS.logOut(16, 'var(--brand-danger)')}</span>
+          <div class="dropdown-item-content">
+            <span class="dropdown-item-title">Sair da Plataforma</span>
+          </div>
+        </button>
       </div>
 
       <div class="sidebar-nav-list">
@@ -355,15 +420,9 @@ class CourseUI {
           </div>
           <div style="font-size:0.7rem; color:var(--gray-500);">Comparativo Antes vs Depois</div>
         </div>
-        <div class="sidebar-logout-container" style="margin-top:1.5rem; padding:0.75rem 0.5rem 0.5rem 0.5rem; border-top:1px solid var(--border-color);">
-          <button class="btn-logout" onclick="courseUI.handleLogout()" style="width:100%; justify-content:center; padding:0.6rem; font-size:0.85rem;">
-            ${SVG_ICONS.logOut(14)}
-            <span style="display:inline !important;">Sair da Plataforma</span>
-          </button>
-        </div>
-      `;
+      </div>
+    `;
 
-    html += `</div>`;
     this.sidebarNav.innerHTML = html;
   }
 
@@ -1624,11 +1683,141 @@ class CourseUI {
     `;
   }
 
+  toggleUserDropdown(e) {
+    if (e) e.stopPropagation();
+    const dropdown = document.getElementById("user-dropdown-menu");
+    const btn = document.getElementById("user-session-btn");
+    if (!dropdown) return;
+
+    const isOpen = dropdown.classList.contains("active");
+    if (isOpen) {
+      this.closeUserDropdown();
+    } else {
+      dropdown.classList.add("active");
+      if (btn) btn.setAttribute("aria-expanded", "true");
+    }
+  }
+
+  closeUserDropdown() {
+    const dropdown = document.getElementById("user-dropdown-menu");
+    const btn = document.getElementById("user-session-btn");
+    if (dropdown) dropdown.classList.remove("active");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+
+  toggleSidebarUserMenu(e) {
+    if (e) e.stopPropagation();
+    const dropdown = document.getElementById("sidebar-user-dropdown");
+    const chevron = document.querySelector(".sidebar-user-chevron");
+    if (!dropdown) return;
+
+    const isOpen = dropdown.style.display === "block";
+    dropdown.style.display = isOpen ? "none" : "block";
+    if (chevron) {
+      chevron.style.transform = isOpen ? "rotate(0deg)" : "rotate(180deg)";
+    }
+  }
+
   openUserDetailsModal() {
+    this.openSettingsModal();
+  }
+
+  openSettingsModal() {
+    this.closeUserDropdown();
     const user = window.authAndCourseState.getCurrentUser();
     if (!user) return;
 
-    alert(`Dados do Usuário (RastreiaTEA):\n\nNome: ${user.name}\nE-mail: ${user.email}`);
+    let modalBackdrop = document.getElementById("settings-modal-backdrop");
+    if (!modalBackdrop) {
+      modalBackdrop = document.createElement("div");
+      modalBackdrop.id = "settings-modal-backdrop";
+      modalBackdrop.className = "modal-backdrop";
+      modalBackdrop.onclick = (e) => {
+        if (e.target === modalBackdrop) this.closeSettingsModal();
+      };
+      document.body.appendChild(modalBackdrop);
+    }
+
+    modalBackdrop.innerHTML = `
+      <div class="modal-card settings-modal-card" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+        <div class="modal-card-header">
+          <div class="modal-title-wrap">
+            <span class="modal-icon-badge">${SVG_ICONS.settings(18, 'var(--brand-primary)')}</span>
+            <div>
+              <h3 id="settings-modal-title" class="modal-title">Configurações da Conta</h3>
+              <p class="modal-subtitle">Preferências do perfil e da plataforma</p>
+            </div>
+          </div>
+          <button class="modal-close-btn" onclick="courseUI.closeSettingsModal()" aria-label="Fechar modal">
+            ${SVG_ICONS.cross(16, 'var(--gray-600)')}
+          </button>
+        </div>
+
+        <div class="modal-card-body">
+          <div class="settings-user-preview">
+            <div class="user-initials-badge badge-lg">${user.avatarInitials}</div>
+            <div class="settings-user-info">
+              <strong class="settings-user-name">${user.name}</strong>
+              <span class="settings-user-email">${user.email}</span>
+              <span class="role-badge">Profissional de Saúde (APS)</span>
+            </div>
+          </div>
+
+          <div class="settings-notice-banner">
+            <div class="notice-icon">${SVG_ICONS.info(18, 'var(--brand-primary)')}</div>
+            <div class="notice-text">
+              <strong>Área em Desenvolvimento</strong>
+              <p>As opções de notificações personalizadas, alteração de senha e personalizações visuais estarão disponíveis nas próximas atualizações da plataforma.</p>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h4 class="settings-section-title">Preferências Gerais</h4>
+            
+            <div class="setting-row">
+              <div class="setting-row-text">
+                <strong>Notificações de Progresso</strong>
+                <span>Alertas de aulas concluídas e prazos de certificação.</span>
+              </div>
+              <span class="badge-tag">Em breve</span>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-row-text">
+                <strong>Modo Escuro (Dark Mode)</strong>
+                <span>Interface de alto contraste para leitura noturna.</span>
+              </div>
+              <span class="badge-tag">Em breve</span>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-row-text">
+                <strong>Alterar Senha de Acesso</strong>
+                <span>Atualização de segurança das credenciais cadastrais.</span>
+              </div>
+              <span class="badge-tag">Em breve</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-card-footer">
+          <button class="btn-primary" onclick="courseUI.closeSettingsModal()" style="min-width:110px;">
+            Entendi
+          </button>
+        </div>
+      </div>
+    `;
+
+    modalBackdrop.classList.add("active");
+    document.body.classList.add("modal-open");
+  }
+
+  closeSettingsModal() {
+    const modalBackdrop = document.getElementById("settings-modal-backdrop");
+    if (modalBackdrop) {
+      modalBackdrop.classList.remove("active");
+    }
+    document.body.classList.remove("modal-open");
   }
 
   showToast(message, type = "info") {
