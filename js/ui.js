@@ -321,32 +321,6 @@ class CourseUI {
         <div class="sidebar-subheading">Trilha Pedagógica RastreiaTEA</div>
       </div>
 
-      <div class="sidebar-user-box" onclick="courseUI.toggleSidebarUserMenu(event)" title="Opções do Usuário">
-        <div class="user-initials-badge">${user.avatarInitials}</div>
-        <div class="sidebar-user-info">
-          <span class="user-name">${user.name}</span>
-          <span class="user-email">${user.email}</span>
-        </div>
-        <span class="sidebar-user-chevron">${SVG_ICONS.chevronDown(14, 'var(--gray-500)')}</span>
-      </div>
-      <div class="sidebar-user-dropdown" id="sidebar-user-dropdown" style="display:none;">
-        <button class="dropdown-item" onclick="courseUI.closeMobileSidebar(); courseUI.openSettingsModal();">
-          <span class="dropdown-item-icon">${SVG_ICONS.settings(16, 'var(--brand-primary)')}</span>
-          <div class="dropdown-item-content">
-            <span class="dropdown-item-title">Configurações</span>
-            <span class="dropdown-item-desc">Preferências da conta</span>
-          </div>
-          <span class="badge-tag">Em breve</span>
-        </button>
-        <div class="dropdown-divider"></div>
-        <button class="dropdown-item dropdown-item-danger" onclick="courseUI.closeMobileSidebar(); courseUI.handleLogout();">
-          <span class="dropdown-item-icon">${SVG_ICONS.logOut(16, 'var(--brand-danger)')}</span>
-          <div class="dropdown-item-content">
-            <span class="dropdown-item-title">Sair da Plataforma</span>
-          </div>
-        </button>
-      </div>
-
       <div class="sidebar-nav-list">
         <!-- Apresentação do Curso -->
         <div class="nav-item ${currentSubId === 'welcome' ? 'active' : ''}" onclick="courseUI.navigateTo('welcome')">
@@ -1703,19 +1677,6 @@ class CourseUI {
     const btn = document.getElementById("user-session-btn");
     if (dropdown) dropdown.classList.remove("active");
     if (btn) btn.setAttribute("aria-expanded", "false");
-  }
-
-  toggleSidebarUserMenu(e) {
-    if (e) e.stopPropagation();
-    const dropdown = document.getElementById("sidebar-user-dropdown");
-    const chevron = document.querySelector(".sidebar-user-chevron");
-    if (!dropdown) return;
-
-    const isOpen = dropdown.style.display === "block";
-    dropdown.style.display = isOpen ? "none" : "block";
-    if (chevron) {
-      chevron.style.transform = isOpen ? "rotate(0deg)" : "rotate(180deg)";
-    }
   }
 
   openUserDetailsModal() {

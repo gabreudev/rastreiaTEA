@@ -383,43 +383,6 @@ body {
   display: none;
 }
 
-.sidebar-user-box {
-  display: none;
-  padding: 0.85rem 1rem;
-  background: var(--gray-50);
-  border-bottom: 1px solid var(--border-color);
-  align-items: center;
-  gap: 0.75rem;
-  cursor: pointer;
-}
-
-.sidebar-user-box:hover {
-  background: var(--gray-100);
-}
-
-.sidebar-user-info {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.25;
-  min-width: 0;
-}
-
-.sidebar-user-info .user-name {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--gray-900);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.sidebar-user-info .user-email {
-  font-size: 0.72rem;
-  color: var(--gray-500);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 
 /* ==========================================================================
    Responsividade Mobile (<= 850px)
@@ -629,9 +592,6 @@ body {
     transform: translateX(0);
   }
 
-  .sidebar-user-box {
-    display: flex;
-  }
 
   .app-container {
     flex-direction: column;

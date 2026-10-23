@@ -723,33 +723,6 @@
   letter-spacing: 0.04em;
 }
 
-/* Dropdown no menu lateral */
-.sidebar-user-box {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.sidebar-user-chevron {
-  display: flex;
-  align-items: center;
-  margin-left: auto;
-  transition: transform 0.2s ease;
-}
-
-.sidebar-user-dropdown {
-  background: #ffffff;
-  border-bottom: 1px solid var(--border-color);
-  padding: 0.35rem 0;
-}
-
-.sidebar-user-dropdown .dropdown-item {
-  padding: 0.65rem 1rem;
-}
-
 /* Modal de Configurações */
 .modal-backdrop {
   position: fixed;
