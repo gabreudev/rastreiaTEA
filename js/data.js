@@ -150,7 +150,150 @@ const COURSE_DATA = {
           hasVideo: false,
           isAssessment: true,
           passingScore: 70, // 70% required
-          summary: "Teste seus conhecimentos com 5 questões práticas. Obtenha no mínimo 70% de acertos para certificar este módulo e avançar na trilha."
+          summary: "Teste seus conhecimentos com 5 questões práticas. Obtenha no mínimo 70% de acertos para concluir este módulo e avançar na trilha."
+        }
+      ]
+    },
+    {
+      id: "mod-2",
+      number: 2,
+      title: "Módulo II: Compreendendo o Transtorno do Espectro Autista",
+      subtitle: "Critérios diagnósticos (DSM-5), níveis de suporte, sinais precoces e telas",
+      description: "Aprofunde-se nos critérios diagnósticos do DSM-5, na heterogeneidade do espectro e seus três níveis de suporte, nos sinais precoces de suspeição e nas diretrizes sobre uso de telas na infância.",
+      badge: "Módulo II",
+      status: "unlocked",
+      subtopics: [
+        {
+          id: "sub-2-1",
+          number: "2.1",
+          title: "Conceito, Características Centrais e Linguagem Inclusiva no TEA",
+          duration: "20 min",
+          hasVideo: false,
+          summary: "Critérios essenciais do DSM-5 (comunicação social e padrões restritos/repetitivos), especificidades clínicas e o cuidado na terminologia ao referir-se à criança com autismo."
+        },
+        {
+          id: "sub-2-2",
+          number: "2.2",
+          title: "Heterogeneidade do Espectro e Níveis de Suporte",
+          duration: "15 min",
+          hasVideo: false,
+          summary: "Compreenda os níveis de gravidade/suporte (Níveis 1, 2 e 3), os especificadores intelectuais e de linguagem e a distinção entre linguagem receptiva e expressiva."
+        },
+        {
+          id: "sub-2-3",
+          number: "2.3",
+          title: "Sinais Precoces de Suspeição e Agravantes de Crise",
+          duration: "25 min",
+          hasVideo: false,
+          summary: "Detalhamento clínico dos déficits na comunicação, reciprocidade socioemocional, atenção compartilhada, comportamentos repetitivos, sinais menos comuns e fatores desencadeantes de crises."
+        },
+        {
+          id: "sub-2-4",
+          number: "2.4",
+          title: "Uso de Telas na Infância (AAP vs. SBP) e Manuais de Apoio",
+          duration: "20 min",
+          hasVideo: false,
+          summary: "Impacto do uso descompensado de telas que pode mimetizar sinais de TEA, comparativo atualizado entre AAP e SBP, Classificação Indicativa e manuais complementares."
+        },
+        {
+          id: "sub-2-5",
+          number: "2.5",
+          title: "Avaliação do Módulo II (Associação de Conceitos)",
+          duration: "10 min",
+          hasVideo: false,
+          isAssessment: true,
+          passingScore: 70,
+          summary: "Consolide o aprendizado correlacionando as características diagnósticas do TEA às suas respectivas manifestações clínicas para liberar o Módulo III."
+        }
+      ]
+    },
+    {
+      id: "mod-3",
+      number: 3,
+      title: "Módulo III: Rastreamento e Triagem na APS do TEA",
+      subtitle: "Papel da APS, puericultura longitudinal e aplicação do M-CHAT-R/F",
+      description: "Vertente prática da atuação profissional na Atenção Primária à Saúde: ordenamento do cuidado na RAS, puericultura longitudinal, aplicação passo a passo do M-CHAT-R/F e outros instrumentos de triagem.",
+      badge: "Módulo III",
+      status: "unlocked",
+      subtopics: [
+        {
+          id: "sub-3-1",
+          number: "3.1",
+          title: "Papel da APS e Fluxo de Vigilância Longitudinal",
+          duration: "20 min",
+          hasVideo: false,
+          summary: "Responsabilidades da UBS na identificação precoce, coordenação do cuidado na RAS, puericultura longitudinal e os Marcos do Desenvolvimento Infantil até os 10 anos."
+        },
+        {
+          id: "sub-3-2",
+          number: "3.2",
+          title: "Aplicação do M-CHAT-R/F: Indicação, Cálculo e Simulador",
+          duration: "25 min",
+          hasVideo: false,
+          summary: "Quando e como aplicar o padrão-ouro M-CHAT-R/F (16 a 30 meses), conceito de neuroplasticidade, cálculo de escore manual e classificação de risco (Baixo, Médio e Elevado)."
+        },
+        {
+          id: "sub-3-3",
+          number: "3.3",
+          title: "Limitações do M-CHAT-R/F, Outros Instrumentos e Referências",
+          duration: "15 min",
+          hasVideo: false,
+          summary: "Limitações do relato subjetivo dos cuidadores, instrumentos complementares ao longo do ciclo de vida (ASQ, STAT, SCQ, PEDS) e referências científicas do módulo."
+        },
+        {
+          id: "sub-3-4",
+          number: "3.4",
+          title: "Avaliação do Módulo III (Quiz Clínico da APS)",
+          duration: "15 min",
+          hasVideo: false,
+          isAssessment: true,
+          passingScore: 70,
+          summary: "Resolva 4 situações clínicas de rastreamento na UBS e atinja no mínimo 70% de acertos para avançar ao Módulo IV."
+        }
+      ]
+    },
+    {
+      id: "mod-4",
+      number: 4,
+      title: "Módulo IV: Avaliação Clínica Inicial (Estudo de Caso)",
+      subtitle: "Caso José Pedro: anamnese, observação, escuta qualificada e equipe multiprofissional",
+      description: "Simulação realística de consulta na UBS Vale do Amanhecer (caso José Pedro, 18 meses), abordando ambiência, anamnese direcionada, observação direta, acolhimento familiar e atuação multiprofissional.",
+      badge: "Módulo IV",
+      status: "unlocked",
+      subtopics: [
+        {
+          id: "sub-4-1",
+          number: "4.1",
+          title: "Caso Clínico: José Pedro e Anamnese Direcionada na UBS",
+          duration: "20 min",
+          hasVideo: false,
+          summary: "Analise o caso de Dona Ana e José Pedro (1 ano e 6 meses), as 4 dicas práticas de acolhimento/consultório e os acertos e lacunas na consulta de puericultura."
+        },
+        {
+          id: "sub-4-2",
+          number: "4.2",
+          title: "Observação Comportamental e Sinais de Alerta (0 a 36 meses)",
+          duration: "20 min",
+          hasVideo: false,
+          summary: "Os 6 pilares da observação direta (contato visual, atenção compartilhada, brincar simbólico, resposta ao nome, estereotipias e reatividade sensorial) e o guia ilustrado por faixa etária."
+        },
+        {
+          id: "sub-4-3",
+          number: "4.3",
+          title: "Escuta Qualificada da Família e Avaliação Multiprofissional",
+          duration: "20 min",
+          hasVideo: false,
+          summary: "Acolhimento sem minimizações ('cada criança tem seu tempo'), articulação entre médico, enfermeiro, nutricionista, fonoaudiólogo e terapeuta ocupacional, e referências oficiais."
+        },
+        {
+          id: "sub-4-4",
+          number: "4.4",
+          title: "Avaliação do Módulo IV (Análise do Caso José Pedro)",
+          duration: "15 min",
+          hasVideo: false,
+          isAssessment: true,
+          passingScore: 70,
+          summary: "Classifique 6 afirmativas clínicas (V/F) sobre a condução do caso José Pedro e obtenha ao menos 70% para desbloquear o Pós-Teste comparativo."
         }
       ]
     }
@@ -199,7 +342,7 @@ const COURSE_DATA = {
   module1Quiz: {
     id: "quiz-mod-1",
     title: "Questionário Avaliativo do Módulo I",
-    instructions: "Para cada afirmação abaixo, selecione Verdadeiro (V) ou Falso (F). É necessário atingir no mínimo 70% de aproveitamento (pelo menos 4 acertos em 5) para obter a certificação deste módulo.",
+    instructions: "Para cada afirmação abaixo, selecione Verdadeiro (V) ou Falso (F). É necessário atingir no mínimo 70% de aproveitamento (pelo menos 4 acertos em 5) para concluir este módulo.",
     passingScorePercentage: 70,
     questions: [
       {
@@ -421,6 +564,211 @@ const COURSE_DATA = {
     { period: "24º Mês (2 anos)", type: "Consulta na UBS", focus: "Perímetro cefálico até os 2 anos, fala em frases curtas, autonomia motora, desfralde gradual, avaliação odontológica preventiva." },
     { period: "36º Mês (3 anos)", type: "Consulta na UBS", focus: "Socialização na creche/escola, jogo simbólico, acuidade visual subjetiva, pressão arterial se fatores de risco, orientação de hábitos saudáveis." },
     { period: "Consultas Anuais (4 a 9 anos)", type: "Acompanhamento Anual", focus: "Vigilância do crescimento (estatura/peso/IMC), desenvolvimento escolar, acuidade visual e auditiva, postura, vacinas de reforço e prevenção de violências." }
+  ],
+
+  // Module 2 Quiz (Associação de Conceitos - Coluna I x Coluna II)
+  module2Quiz: {
+    id: "quiz-mod-2",
+    title: "Avaliação do Módulo II (Associação de Conceitos)",
+    instructions: "Com base nas características do TEA apresentadas no Módulo II, correlacione a Coluna I com a Coluna II e assinale a sequência correta.",
+    passingScorePercentage: 70,
+    questions: [
+      {
+        id: "m2_q1",
+        number: 1,
+        statement: `O Transtorno do Espectro Autista apresenta manifestações relacionadas a déficits na comunicação e interação social, além de padrões restritos e repetitivos de comportamento, interesses ou atividades. Com base nas características apresentadas no material, correlacione a Coluna I com a Coluna II:
+
+Coluna I – Características:
+1. Déficit na reciprocidade socioemocional.
+2. Déficit na comunicação não verbal.
+3. Dificuldade no desenvolvimento e manutenção de relacionamentos.
+4. Comportamentos motores e verbais repetitivos.
+5. Insistência em rotinas e resistência a mudanças.
+6. Interesses restritos e fixos.
+7. Hiper ou hiporreatividade a estímulos sensoriais.
+
+Coluna II – Manifestações:
+( ) Apresenta sofrimento diante de pequenas alterações na rotina, necessidade de seguir regras rígidas ou realizar determinadas atividades sempre da mesma maneira.
+( ) Demonstra pouca iniciativa para interações sociais, dificuldade em compartilhar emoções e conversas predominantemente unilaterais.
+( ) Apresenta reações intensas ou reduzidas a sons, luzes, temperaturas e texturas, podendo também demonstrar seletividade alimentar relacionada à aparência, ao cheiro e à consistência dos alimentos.
+( ) Demonstra dificuldade em estabelecer amizades, compartilhar brincadeiras imaginativas ou compreender comportamentos adequados a diferentes situações sociais.
+( ) Apresenta movimentos repetitivos, como abanar as mãos, girar objetos, enfileirar brinquedos ou repetir palavras e frases ouvidas.
+( ) Apresenta contato visual reduzido ou atípico, pouca utilização de gestos e expressões faciais e dificuldade em apontar ou mostrar objetos para compartilhar interesses.
+( ) Demonstra apego excessivo ou preocupação intensa com determinados objetos ou assuntos, apresentando interesses muito específicos.
+
+Assinale a sequência correta:`,
+        options: [
+          { value: "a", label: "a) 5 – 1 – 7 – 3 – 4 – 2 – 6" },
+          { value: "b", label: "b) 1 – 5 – 7 – 2 – 3 – 4 – 6" },
+          { value: "c", label: "c) 5 – 2 – 6 – 3 – 4 – 1 – 7" },
+          { value: "d", label: "d) 4 – 1 – 7 – 3 – 5 – 2 – 6" }
+        ],
+        correctAnswer: "a",
+        feedback: "Sequência correta: 5 – 1 – 7 – 3 – 4 – 2 – 6 (alternativa a). 5: Insistência em rotinas; 1: Reciprocidade socioemocional; 7: Hiper/hiporreatividade sensorial; 3: Relacionamentos; 4: Comportamentos motores/verbais repetitivos; 2: Comunicação não verbal; 6: Interesses restritos e fixos."
+      }
+    ]
+  },
+
+  // Module 3 Quiz (4 Questões de Múltipla Escolha)
+  module3Quiz: {
+    id: "quiz-mod-3",
+    title: "Avaliação do Módulo III (Quiz Clínico da APS)",
+    instructions: "Ao responder às próximas perguntas sobre rastreamento e triagem na Atenção Primária à Saúde, assinale a alternativa correta. É necessário atingir no mínimo 70% de aproveitamento (pelo menos 3 acertos em 4 questões).",
+    passingScorePercentage: 70,
+    questions: [
+      {
+        id: "m3_q1",
+        number: 1,
+        statement: "Durante uma consulta de puericultura, um profissional identifica que uma criança não apresentou determinado marco do desenvolvimento esperado para sua faixa etária. Considerando o papel da Atenção Primária à Saúde na identificação precoce de possíveis alterações do neurodesenvolvimento, qual conduta é mais adequada?",
+        options: [
+          { value: "A", label: "A) Aguardar a próxima consulta de puericultura para verificar se a criança alcançará espontaneamente o marco esperado." },
+          { value: "B", label: "B) Iniciar estratégias de estimulação imediatamente e, quando necessário, orientar e encaminhar a criança para avaliação por profissionais habilitados." },
+          { value: "C", label: "C) Solicitar inicialmente um diagnóstico especializado para, somente após sua confirmação, iniciar as intervenções." },
+          { value: "D", label: "D) Registrar a ausência do marco na Caderneta da Criança e aguardar a avaliação de outro profissional da rede." }
+        ],
+        correctAnswer: "B",
+        feedback: "Correto (B)! Na ausência de marco do desenvolvimento neuropsicomotor, estratégias de estimulação devem ser iniciadas imediatamente pela equipe da APS, além de orientar e encaminhar oportunamente — sem aguardar confirmação diagnóstica."
+      },
+      {
+        id: "m3_q2",
+        number: 2,
+        statement: "Durante uma consulta na UBS, uma criança de 20 meses apresenta pontuação total de 5 no M-CHAT-R/F. Considerando as orientações para interpretação do instrumento, qual deve ser a conduta do profissional?",
+        options: [
+          { value: "A", label: "A) Encaminhar imediatamente para avaliação diagnóstica, sem necessidade de outras etapas, pois a pontuação indica risco elevado." },
+          { value: "B", label: "B) Considerar a triagem negativa, pois a pontuação está abaixo de 8 pontos, mantendo apenas o acompanhamento de rotina." },
+          { value: "C", label: "C) Aplicar a consulta de seguimento e, caso a pontuação permaneça igual ou superior a 2, encaminhar a criança para avaliação diagnóstica e intervenção precoce." },
+          { value: "D", label: "D) Reaplicar o instrumento somente após os 24 meses, pois crianças menores não podem ser encaminhadas para avaliação especializada." }
+        ],
+        correctAnswer: "C",
+        feedback: "Correto (C)! Pontuação de 3 a 7 no M-CHAT-R indica Risco Médio: aplica-se a consulta de seguimento (M-CHAT-R/F) para obter informações adicionais; se o escore permanecer ≥ 2, a triagem é positiva e encaminha-se para avaliação diagnóstica e intervenção precoce."
+      },
+      {
+        id: "m3_q3",
+        number: 3,
+        statement: "Uma família procura a UBS preocupada com possíveis alterações na comunicação e na interação social de seu filho. Durante o acolhimento, os profissionais percebem sinais sugestivos de alterações no desenvolvimento, mas a criança ainda não possui diagnóstico de TEA. Considerando as responsabilidades da APS, assinale a alternativa que representa a abordagem mais adequada.",
+        options: [
+          { value: "A", label: "A) Orientar a família a retornar somente após obter um diagnóstico especializado, evitando intervenções antes dessa confirmação." },
+          { value: "B", label: "B) Encaminhar a criança diretamente para um serviço especializado, encerrando o acompanhamento pela equipe da APS." },
+          { value: "C", label: "C) Acolher a família, iniciar o cuidado com base nos sinais e necessidades observados, realizar intervenções oportunas e articular o acompanhamento com outros pontos da rede." },
+          { value: "D", label: "D) Aguardar a aplicação de um instrumento padronizado que confirme a suspeita antes de envolver os demais profissionais da equipe." }
+        ],
+        correctAnswer: "C",
+        feedback: "Correto (C)! O cuidado na APS deve iniciar com base em sinais clínicos e necessidades observadas, acolhendo a família, realizando intervenções oportunas e articulando a Rede de Atenção à Saúde sem fragmentação."
+      },
+      {
+        id: "m3_q4",
+        number: 4,
+        statement: "Durante a aplicação do M-CHAT-R/F, um profissional percebe que os pais apresentam dificuldades para compreender algumas perguntas e demonstram insegurança ao relatar determinados comportamentos da criança. Mesmo após a aplicação, o resultado aponta risco para TEA. Considerando as particularidades e limitações desse instrumento, qual deve ser a postura do profissional?",
+        options: [
+          { value: "A", label: "A) Considerar o resultado do instrumento suficiente para estabelecer a suspeita diagnóstica, uma vez que o M-CHAT-R/F apresenta boa sensibilidade para identificar possíveis casos de TEA." },
+          { value: "B", label: "B) Desconsiderar o resultado obtido, pois a subjetividade das respostas dos familiares compromete a confiabilidade do instrumento." },
+          { value: "C", label: "C) Interpretar o resultado com olhar clínico sensível, buscando compreender as respostas dos familiares, considerar as particularidades da criança e associar os achados à avaliação clínica e ao acompanhamento do desenvolvimento." },
+          { value: "D", label: "D) Repetir a aplicação do instrumento até que os responsáveis apresentem respostas mais consistentes, garantindo maior precisão ao resultado." }
+        ],
+        correctAnswer: "C",
+        feedback: "Correto (C)! Como o M-CHAT-R/F baseia-se em relatos subjetivos dos pais e tem limitações, exige olhar clínico sensível, escuta qualificada e integração dos achados à avaliação clínica e longitudinal do desenvolvimento."
+      }
+    ]
+  },
+
+  // Module 4 Quiz (6 Afirmativas V/F sobre o Caso José Pedro)
+  module4Quiz: {
+    id: "quiz-mod-4",
+    title: "Avaliação do Módulo IV (Caso Clínico José Pedro)",
+    instructions: "Com base no caso clínico de José Pedro, analise as afirmativas a seguir considerando as atribuições dos profissionais da Atenção Primária à Saúde diante de sinais de alerta relacionados ao desenvolvimento infantil. Classifique cada afirmativa como Verdadeira (V) ou Falsa (F). Critério de aprovação: mínimo de 70% de acertos (pelo menos 5 de 6).",
+    passingScorePercentage: 70,
+    questions: [
+      {
+        id: "m4_q1",
+        number: 1,
+        statement: "1.1 Aos 18 meses, diante dos sinais observados e dos relatos maternos, a equipe deve ampliar a investigação do desenvolvimento infantil, considerando a possibilidade de TEA e outras alterações do neurodesenvolvimento, sem estabelecer um diagnóstico baseado exclusivamente nesses achados.",
+        options: [
+          { value: "V", label: "Verdadeiro (V)" },
+          { value: "F", label: "Falso (F)" }
+        ],
+        correctAnswer: "V",
+        feedback: "Verdadeiro! Os sinais observados justificam ampliar a investigação multidisciplinar para TEA e outros desvios do neurodesenvolvimento, sem fechar diagnóstico definitivo isoladamente."
+      },
+      {
+        id: "m4_q2",
+        number: 2,
+        statement: "1.2 Como José Pedro utiliza gestos para apontar o que deseja, a ausência de palavras pode ser considerada uma variação individual do desenvolvimento, não sendo necessária uma investigação específica da linguagem neste momento.",
+        options: [
+          { value: "V", label: "Verdadeiro (V)" },
+          { value: "F", label: "Falso (F)" }
+        ],
+        correctAnswer: "F",
+        feedback: "Falso! Aos 18 meses, a ausência de palavras associada a pouca interação social, brincadeiras repetitivas e hipersensibilidade auditiva configura sinal de alerta que exige investigação específica da linguagem (incluindo fonoaudiólogo)."
+      },
+      {
+        id: "m4_q3",
+        number: 3,
+        statement: "1.3 Considerando a faixa etária de José Pedro (18 meses), a enfermeira poderia utilizar o M-CHAT-R/F como instrumento de rastreamento de sinais de risco para TEA, lembrando que seu resultado deve ser interpretado em conjunto com a avaliação clínica e não estabelece diagnóstico.",
+        options: [
+          { value: "V", label: "Verdadeiro (V)" },
+          { value: "F", label: "Falso (F)" }
+        ],
+        correctAnswer: "V",
+        feedback: "Verdadeiro! José Pedro está na faixa indicada (16 a 30 meses) e o M-CHAT-R/F deve ser aplicado rotineiramente na puericultura, sempre integrado à avaliação clínica."
+      },
+      {
+        id: "m4_q4",
+        number: 4,
+        statement: "1.4 Caso José Pedro apresente resultado negativo no M-CHAT-R/F, a equipe poderá descartar a possibilidade de TEA e interromper a investigação, mesmo diante dos comportamentos observados e das preocupações maternas.",
+        options: [
+          { value: "V", label: "Verdadeiro (V)" },
+          { value: "F", label: "Falso (F)" }
+        ],
+        correctAnswer: "F",
+        feedback: "Falso! Nenhum instrumento de rastreio isolado descarta o transtorno ou encerra a vigilância diante de sinais clínicos evidentes e preocupações familiares consistentes."
+      },
+      {
+        id: "m4_q5",
+        number: 5,
+        statement: "1.5 A restrição alimentar e a suspeita de perda de peso devem ser investigadas independentemente da hipótese de TEA, incluindo avaliação antropométrica, análise do consumo alimentar e acompanhamento do crescimento, com intervenções nutricionais conforme as necessidades identificadas.",
+        options: [
+          { value: "V", label: "Verdadeiro (V)" },
+          { value: "F", label: "Falso (F)" }
+        ],
+        correctAnswer: "V",
+        feedback: "Verdadeiro! A seletividade alimentar e a suspeita de perda ponderal exigem avaliação imediata pelas curvas de crescimento, Marcadores de Consumo Alimentar e acompanhamento com nutricionista."
+      },
+      {
+        id: "m4_q6",
+        number: 6,
+        statement: "1.6 A equipe deve aguardar a confirmação diagnóstica do TEA por um serviço especializado para iniciar as orientações familiares, o acompanhamento do desenvolvimento e as intervenções necessárias na APS.",
+        options: [
+          { value: "V", label: "Verdadeiro (V)" },
+          { value: "F", label: "Falso (F)" }
+        ],
+        correctAnswer: "F",
+        feedback: "Falso! A suspeita de TEA jamais deve atrasar o início das orientações familiares e da estimulação/intervenção precoce na APS e na rede de reabilitação."
+      }
+    ]
+  },
+
+  // M-CHAT-R 20 itens oficiais (Tradução: Losapio et al.)
+  mchatItems: [
+    { num: 1, text: "Se você apontar para algum objeto no quarto, o seu filho olha para este objeto? (POR EXEMPLO, se você apontar para um brinquedo ou animal, o seu filho olha para o brinquedo ou para o animal?)", riskAnswer: "N" },
+    { num: 2, text: "Alguma vez você se perguntou se o seu filho pode ser surdo?", riskAnswer: "S", reverse: true },
+    { num: 3, text: "O seu filho brinca de faz de contas? (POR EXEMPLO, faz de conta que bebe em um copo vazio, faz de conta que fala ao telefone, faz de conta que dá comida a uma boneca ou a um bichinho de pelúcia?)", riskAnswer: "N" },
+    { num: 4, text: "O seu filho gosta de subir nas coisas? (POR EXEMPLO, móveis, brinquedos em parques ou escadas)", riskAnswer: "N" },
+    { num: 5, text: "O seu filho faz movimentos estranhos com os dedos perto dos olhos? (POR EXEMPLO, mexe os dedos em frente aos olhos e fica olhando para os mesmos?)", riskAnswer: "S", reverse: true },
+    { num: 6, text: "O seu filho aponta com o dedo para pedir algo ou para conseguir ajuda? (POR EXEMPLO, aponta para um biscoito ou brinquedo fora do alcance dele?)", riskAnswer: "N" },
+    { num: 7, text: "O seu filho aponta com o dedo para mostrar algo interessante para você? (POR EXEMPLO, aponta para um avião no céu ou um caminhão grande na rua)", riskAnswer: "N" },
+    { num: 8, text: "O seu filho se interessa por outras crianças? (POR EXEMPLO, seu filho olha para outras crianças, sorri para elas ou se aproxima delas?)", riskAnswer: "N" },
+    { num: 9, text: "O seu filho traz coisas para mostrar para você ou as segura para que você as veja - não para conseguir ajuda, mas apenas para compartilhar? (POR EXEMPLO, para mostrar uma flor, um bichinho de pelúcia ou um caminhão de brinquedo)", riskAnswer: "N" },
+    { num: 10, text: "O seu filho responde quando você o chama pelo nome? (POR EXEMPLO, ele olha para você, fala ou emite algum som, ou para o que está fazendo quando você o chama pelo nome?)", riskAnswer: "N" },
+    { num: 11, text: "Quando você sorri para o seu filho, ele sorri de volta para você?", riskAnswer: "N" },
+    { num: 12, text: "O seu filho fica muito incomodado com barulhos do dia a dia? (POR EXEMPLO, seu filho grita ou chora ao ouvir barulhos como os de liquidificador ou de música alta?)", riskAnswer: "S", reverse: true },
+    { num: 13, text: "O seu filho anda?", riskAnswer: "N" },
+    { num: 14, text: "O seu filho olha nos seus olhos quando você está falando ou brincando com ele/ela, ou vestindo a roupa dele/dela?", riskAnswer: "N" },
+    { num: 15, text: "O seu filho tenta imitar o que você faz? (POR EXEMPLO, quando você dá tchau, ou bate palmas, ou joga um beijo, ele repete o que você faz?)", riskAnswer: "N" },
+    { num: 16, text: "Quando você vira a cabeça para olhar para alguma coisa, o seu filho olha ao redor para ver o que você está olhando?", riskAnswer: "N" },
+    { num: 17, text: "O seu filho tenta fazer você olhar para ele/ela? (POR EXEMPLO, o seu filho olha para você para ser elogiado/aplaudido, ou diz: \"olha mãe!\" ou \"óh mãe!\")", riskAnswer: "N" },
+    { num: 18, text: "O seu filho compreende quando você pede para ele/ela fazer alguma coisa? (POR EXEMPLO, se você não apontar, o seu filho entende quando você pede: \"coloca o copo na mesa\" ou \"liga a televisão\"?)", riskAnswer: "N" },
+    { num: 19, text: "Quando acontece algo novo, o seu filho olha para o seu rosto para ver como você se sente sobre o que aconteceu? (POR EXEMPLO, se ele/ela ouve um barulho estranho ou vê algo engraçado, ou vê um brinquedo novo, será que ele/ela olharia para seu rosto?)", riskAnswer: "N" },
+    { num: 20, text: "O seu filho gosta de atividades de movimento? (POR EXEMPLO, ser balançado ou pular em seus joelhos).", riskAnswer: "N" }
   ]
 };
 

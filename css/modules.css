@@ -549,3 +549,528 @@
   }
 }
 
+/* ==========================================================================
+   Módulos II, III e IV - Componentes Didáticos, Simulador M-CHAT-R e Cards
+   ========================================================================== */
+
+.nav-module-toggle {
+  cursor: pointer;
+  border-radius: var(--border-radius-sm);
+  margin-top: 0.35rem;
+  transition: background-color 0.15s;
+}
+
+.nav-module-toggle:hover {
+  background: var(--gray-100);
+}
+
+.nav-module-toggle .module-chevron {
+  display: inline-flex;
+  transition: transform 0.2s ease;
+}
+
+.nav-module-toggle.collapsed .module-chevron {
+  transform: rotate(-90deg);
+}
+
+/* Visão Geral dos 4 Módulos (Página Inicial) */
+.modules-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 1rem 0 1.75rem 0;
+}
+
+.module-overview-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.module-overview-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.module-num-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--brand-primary);
+}
+
+.module-status-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+}
+
+.module-status-pill.status-done {
+  background: var(--brand-success-light);
+  color: #166534;
+}
+
+.module-status-pill.status-open {
+  background: var(--brand-primary-light);
+  color: var(--brand-primary-dark);
+}
+
+.module-status-pill.status-locked {
+  background: var(--gray-100);
+  color: var(--gray-500);
+}
+
+.module-overview-card h4 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  line-height: 1.3;
+}
+
+.module-overview-card p {
+  font-size: 0.84rem;
+  color: var(--gray-600);
+  line-height: 1.5;
+  margin: 0;
+  flex: 1;
+}
+
+.module-overview-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--gray-500);
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--gray-100);
+}
+
+.btn-link-inline {
+  background: none;
+  border: none;
+  color: var(--brand-primary);
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.btn-link-inline:hover {
+  text-decoration: underline;
+}
+
+/* Cards de Níveis de Suporte / Classificação de Risco M-CHAT */
+.levels-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.level-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-top: 4px solid var(--brand-primary);
+  border-radius: var(--border-radius-sm);
+  padding: 1.15rem;
+}
+
+.level-card.level-1 {
+  border-top-color: #16a34a;
+}
+
+.level-card.level-2 {
+  border-top-color: #d97706;
+}
+
+.level-card.level-3 {
+  border-top-color: #dc2626;
+}
+
+.level-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  background: var(--gray-100);
+  color: var(--gray-800);
+  margin-bottom: 0.45rem;
+}
+
+.level-card h4 {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 0.45rem;
+}
+
+.level-card p {
+  font-size: 0.83rem;
+  color: var(--gray-700);
+  line-height: 1.5;
+  margin: 0;
+  text-align: left;
+}
+
+/* Comparativo AAP vs SBP */
+.comparison-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.comparison-col-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  overflow: hidden;
+}
+
+.comparison-col-head {
+  padding: 0.9rem 1.15rem;
+  color: #ffffff;
+}
+
+.comparison-col-head.aap {
+  background: var(--brand-primary-dark);
+}
+
+.comparison-col-head.sbp {
+  background: #0f766e;
+}
+
+.comparison-col-head span {
+  display: block;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.comparison-col-head small {
+  font-size: 0.76rem;
+  opacity: 0.9;
+}
+
+.comparison-col-card ul {
+  padding: 1rem 1.25rem 1rem 2rem;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.86rem;
+  color: var(--gray-800);
+  line-height: 1.5;
+}
+
+/* Grid de Riscos Clínicos / Pilares de Observação */
+.clinical-risks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.risk-chip-card {
+  background: var(--gray-50);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: 1rem 1.1rem;
+}
+
+.risk-chip-card strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--brand-primary-dark);
+  margin-bottom: 0.5rem;
+}
+
+.risk-chip-card ul {
+  padding-left: 1.1rem;
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--gray-700);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+/* Faixas Etárias MDI */
+.mdi-ages-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+  margin: 1rem 0;
+}
+
+.mdi-age-pill {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--brand-primary);
+  border-radius: var(--border-radius-sm);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--gray-800);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mdi-age-pill span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--brand-primary-light);
+  color: var(--brand-primary-dark);
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Simulador M-CHAT-R */
+.mchat-simulator-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  box-shadow: var(--shadow-subtle);
+}
+
+.mchat-sim-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--gray-200);
+  margin-bottom: 1rem;
+}
+
+.mchat-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.mchat-item-row {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.65rem 0.75rem;
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--border-radius-sm);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.mchat-item-row.risk-flagged {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.mchat-item-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--brand-primary-light);
+  color: var(--brand-primary-dark);
+  font-weight: 800;
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mchat-item-text {
+  font-size: 0.84rem;
+  color: var(--gray-800);
+  line-height: 1.45;
+}
+
+.mchat-reverse-tag {
+  display: inline-block;
+  margin-left: 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: #fef3c7;
+  color: #92400e;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+}
+
+.mchat-item-actions {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.mchat-choice-btn {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--gray-300);
+  background: #ffffff;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gray-700);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.mchat-choice-btn:hover {
+  background: var(--gray-100);
+}
+
+.mchat-choice-btn.active {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+}
+
+.mchat-result-box {
+  margin-top: 1rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--border-radius-sm);
+  background: var(--gray-50);
+  border: 1px solid var(--border-color);
+}
+
+.mchat-result-box.risk-low {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  border-left: 5px solid #16a34a;
+}
+
+.mchat-result-box.risk-medium {
+  background: #fffbeb;
+  border-color: #fde68a;
+  border-left: 5px solid #d97706;
+}
+
+.mchat-result-box.risk-high {
+  background: #fef2f2;
+  border-color: #fecaca;
+  border-left: 5px solid #dc2626;
+}
+
+.mchat-result-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.mchat-score-pill {
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  color: var(--gray-900);
+}
+
+/* Dicas 2x2 (Módulo IV) */
+.tips-grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.tip-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--brand-secondary);
+  border-radius: var(--border-radius-sm);
+  padding: 1rem 1.1rem;
+}
+
+.tip-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--brand-secondary-dark);
+  margin-bottom: 0.3rem;
+}
+
+.tip-card strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--gray-900);
+  margin-bottom: 0.35rem;
+}
+
+.tip-card p {
+  font-size: 0.84rem;
+  color: var(--gray-700);
+  line-height: 1.5;
+  margin: 0;
+  text-align: left;
+}
+
+/* Referências */
+.references-list-box {
+  background: var(--gray-50);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.references-list-box p {
+  font-size: 0.82rem;
+  color: var(--gray-700);
+  line-height: 1.5;
+  margin: 0;
+  text-align: left;
+}
+
+.references-list-box a {
+  color: var(--brand-primary);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .modules-overview-grid,
+  .levels-cards-grid,
+  .comparison-two-col,
+  .clinical-risks-grid,
+  .mdi-ages-strip,
+  .tips-grid-2x2 {
+    grid-template-columns: 1fr;
+  }
+
+  .mchat-item-row {
+    grid-template-columns: 28px 1fr;
+  }
+
+  .mchat-item-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+}
+
+

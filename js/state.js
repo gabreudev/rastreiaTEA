@@ -12,6 +12,95 @@ class AuthAndCourseState {
     this.currentUserId = this.loadSession();
   }
 
+  createInitialProgress() {
+    const subtopics = {};
+    if (window.COURSE_DATA && Array.isArray(COURSE_DATA.modules)) {
+      COURSE_DATA.modules.forEach(mod => {
+        mod.subtopics.forEach(sub => {
+          subtopics[sub.id] = { unlocked: false, completed: false };
+        });
+      });
+    } else {
+      [
+        "sub-1-1", "sub-1-2", "sub-1-3", "sub-1-4", "sub-1-5", "sub-1-6",
+        "sub-2-1", "sub-2-2", "sub-2-3", "sub-2-4", "sub-2-5",
+        "sub-3-1", "sub-3-2", "sub-3-3", "sub-3-4",
+        "sub-4-1", "sub-4-2", "sub-4-3", "sub-4-4"
+      ].forEach(id => {
+        subtopics[id] = { unlocked: false, completed: false };
+      });
+    }
+
+    const emptyQuiz = () => ({
+      completed: false,
+      passed: false,
+      score: 0,
+      percentage: 0,
+      attempts: 0,
+      answers: {},
+      lastAttemptAt: null
+    });
+
+    return {
+      preTest: {
+        completed: false,
+        score: null, // Mantido oculto até o pós-teste
+        totalQuestions: 5,
+        answers: {},
+        completedAt: null
+      },
+      currentSubtopicId: "welcome",
+      subtopics,
+      openedVideos: {},
+      module1Quiz: emptyQuiz(),
+      module2Quiz: emptyQuiz(),
+      module3Quiz: emptyQuiz(),
+      module4Quiz: emptyQuiz(),
+      postTest: {
+        completed: false,
+        score: null,
+        answers: {},
+        completedAt: null
+      }
+    };
+  }
+
+  ensureUserProgressSchema(user) {
+    if (!user) return user;
+    const base = this.createInitialProgress();
+    if (!user.progress) {
+      user.progress = base;
+      return user;
+    }
+
+    user.progress.preTest = { ...base.preTest, ...(user.progress.preTest || {}) };
+    user.progress.openedVideos = user.progress.openedVideos || {};
+    user.progress.subtopics = { ...base.subtopics, ...(user.progress.subtopics || {}) };
+
+    [1, 2, 3, 4].forEach(num => {
+      const key = `module${num}Quiz`;
+      user.progress[key] = { ...base[key], ...(user.progress[key] || {}) };
+    });
+
+    user.progress.postTest = { ...base.postTest, ...(user.progress.postTest || {}) };
+
+    // Migração automática de desbloqueio entre módulos para usuários com progresso salvo anteriormente
+    if (user.progress.preTest.completed && user.progress.subtopics["sub-1-1"]) {
+      user.progress.subtopics["sub-1-1"].unlocked = true;
+    }
+    if (user.progress.module1Quiz.passed && user.progress.subtopics["sub-2-1"]) {
+      user.progress.subtopics["sub-2-1"].unlocked = true;
+    }
+    if (user.progress.module2Quiz.passed && user.progress.subtopics["sub-3-1"]) {
+      user.progress.subtopics["sub-3-1"].unlocked = true;
+    }
+    if (user.progress.module3Quiz.passed && user.progress.subtopics["sub-4-1"]) {
+      user.progress.subtopics["sub-4-1"].unlocked = true;
+    }
+
+    return user;
+  }
+
   // Perfis pré-configurados para acesso rápido na demonstração
   getDefaultUsers() {
     return {
@@ -21,40 +110,7 @@ class AuthAndCourseState {
         email: "maisa@rastreiatea.com",
         password: "123",
         avatarInitials: "ML",
-        progress: {
-          preTest: {
-            completed: false,
-            score: null, // Mantido oculto até o pós-teste
-            totalQuestions: 5,
-            answers: {},
-            completedAt: null
-          },
-          currentSubtopicId: "welcome",
-          subtopics: {
-            "sub-1-1": { unlocked: false, completed: false },
-            "sub-1-2": { unlocked: false, completed: false },
-            "sub-1-3": { unlocked: false, completed: false },
-            "sub-1-4": { unlocked: false, completed: false },
-            "sub-1-5": { unlocked: false, completed: false },
-            "sub-1-6": { unlocked: false, completed: false }
-          },
-          openedVideos: {},
-          module1Quiz: {
-            completed: false,
-            passed: false,
-            score: 0,
-            percentage: 0,
-            attempts: 0,
-            answers: {},
-            lastAttemptAt: null
-          },
-          postTest: {
-            completed: false,
-            score: null,
-            answers: {},
-            completedAt: null
-          }
-        }
+        progress: this.createInitialProgress()
       },
       "carlos@rastreiatea.com": {
         id: "carlos@rastreiatea.com",
@@ -62,40 +118,7 @@ class AuthAndCourseState {
         email: "carlos@rastreiatea.com",
         password: "123",
         avatarInitials: "CF",
-        progress: {
-          preTest: {
-            completed: false,
-            score: null,
-            totalQuestions: 5,
-            answers: {},
-            completedAt: null
-          },
-          currentSubtopicId: "welcome",
-          subtopics: {
-            "sub-1-1": { unlocked: false, completed: false },
-            "sub-1-2": { unlocked: false, completed: false },
-            "sub-1-3": { unlocked: false, completed: false },
-            "sub-1-4": { unlocked: false, completed: false },
-            "sub-1-5": { unlocked: false, completed: false },
-            "sub-1-6": { unlocked: false, completed: false }
-          },
-          openedVideos: {},
-          module1Quiz: {
-            completed: false,
-            passed: false,
-            score: 0,
-            percentage: 0,
-            attempts: 0,
-            answers: {},
-            lastAttemptAt: null
-          },
-          postTest: {
-            completed: false,
-            score: null,
-            answers: {},
-            completedAt: null
-          }
-        }
+        progress: this.createInitialProgress()
       }
     };
   }
@@ -104,7 +127,12 @@ class AuthAndCourseState {
     try {
       const data = localStorage.getItem(STORAGE_KEY_USERS);
       if (data) {
-        return JSON.parse(data);
+        const parsed = JSON.parse(data);
+        Object.keys(parsed).forEach(k => {
+          parsed[k] = this.ensureUserProgressSchema(parsed[k]);
+        });
+        this.saveUsers(parsed);
+        return parsed;
       }
     } catch (e) {
       console.warn("Não foi possível carregar os usuários salvos, iniciando perfis padrão", e);
@@ -196,40 +224,7 @@ class AuthAndCourseState {
       email: emailKey,
       password: userData.password || "123",
       avatarInitials: initials,
-      progress: {
-        preTest: {
-          completed: false,
-          score: null,
-          totalQuestions: 5,
-          answers: {},
-          completedAt: null
-        },
-        currentSubtopicId: "welcome",
-        subtopics: {
-          "sub-1-1": { unlocked: false, completed: false },
-          "sub-1-2": { unlocked: false, completed: false },
-          "sub-1-3": { unlocked: false, completed: false },
-          "sub-1-4": { unlocked: false, completed: false },
-          "sub-1-5": { unlocked: false, completed: false },
-          "sub-1-6": { unlocked: false, completed: false }
-        },
-        openedVideos: {},
-        module1Quiz: {
-          completed: false,
-          passed: false,
-          score: 0,
-          percentage: 0,
-          attempts: 0,
-          answers: {},
-          lastAttemptAt: null
-        },
-        postTest: {
-          completed: false,
-          score: null,
-          answers: {},
-          completedAt: null
-        }
-      }
+      progress: this.createInitialProgress()
     };
 
     this.users[emailKey] = newUser;
@@ -246,6 +241,41 @@ class AuthAndCourseState {
 
   saveProgress() {
     this.saveUsers();
+  }
+
+  findSubtopic(subtopicId) {
+    if (!window.COURSE_DATA || !Array.isArray(COURSE_DATA.modules)) return null;
+    for (const mod of COURSE_DATA.modules) {
+      const subtopic = mod.subtopics.find(s => s.id === subtopicId);
+      if (subtopic) {
+        return { module: mod, subtopic };
+      }
+    }
+    return null;
+  }
+
+  getModuleQuizData(moduleNumber) {
+    return COURSE_DATA[`module${moduleNumber}Quiz`] || null;
+  }
+
+  getModuleQuizState(moduleNumber) {
+    const user = this.getCurrentUser();
+    if (!user) return null;
+    return user.progress[`module${moduleNumber}Quiz`] || null;
+  }
+
+  isModuleUnlocked(moduleNumber) {
+    const user = this.getCurrentUser();
+    if (!user) return false;
+    if (moduleNumber === 1) return !!user.progress.preTest.completed;
+    const prevQuiz = user.progress[`module${moduleNumber - 1}Quiz`];
+    return !!(prevQuiz && prevQuiz.passed);
+  }
+
+  isPostTestUnlocked() {
+    const user = this.getCurrentUser();
+    if (!user) return false;
+    return !!(user.progress.module4Quiz && user.progress.module4Quiz.passed);
   }
 
   // Pre-teste
@@ -269,7 +299,9 @@ class AuthAndCourseState {
       completedAt: new Date().toISOString()
     };
 
-    user.progress.subtopics["sub-1-1"].unlocked = true;
+    if (user.progress.subtopics["sub-1-1"]) {
+      user.progress.subtopics["sub-1-1"].unlocked = true;
+    }
     user.progress.currentSubtopicId = "sub-1-1";
     this.saveProgress();
 
@@ -296,7 +328,8 @@ class AuthAndCourseState {
   }
 
   areVideosOpenedForSubtopic(subtopicId) {
-    const subtopic = COURSE_DATA.modules[0].subtopics.find(s => s.id === subtopicId);
+    const found = this.findSubtopic(subtopicId);
+    const subtopic = found ? found.subtopic : null;
     if (!subtopic || !subtopic.hasVideo || !subtopic.videoIds || subtopic.videoIds.length === 0) {
       return true;
     }
@@ -326,13 +359,14 @@ class AuthAndCourseState {
     this.saveProgress();
   }
 
-  // Questionário do Módulo I (critério de 70%)
-  submitModule1Quiz(answers) {
+  // Questionário genérico para Módulos I, II, III e IV (critério de 70%)
+  submitModuleQuiz(moduleNumber, answers) {
     const user = this.getCurrentUser();
-    if (!user) return null;
+    const quizData = this.getModuleQuizData(moduleNumber);
+    if (!user || !quizData) return null;
 
     let score = 0;
-    const questions = COURSE_DATA.module1Quiz.questions;
+    const questions = quizData.questions;
     questions.forEach(q => {
       if (answers[q.id] === q.correctAnswer) {
         score++;
@@ -340,21 +374,36 @@ class AuthAndCourseState {
     });
 
     const percentage = Math.round((score / questions.length) * 100);
-    const passed = percentage >= COURSE_DATA.module1Quiz.passingScorePercentage;
+    const passed = percentage >= quizData.passingScorePercentage;
+    const quizKey = `module${moduleNumber}Quiz`;
+    const prevAttempts = (user.progress[quizKey] && user.progress[quizKey].attempts) || 0;
 
-    user.progress.module1Quiz = {
+    user.progress[quizKey] = {
       completed: true,
       passed: passed,
       score: score,
       percentage: percentage,
-      attempts: (user.progress.module1Quiz.attempts || 0) + 1,
+      attempts: prevAttempts + 1,
       answers: answers,
       lastAttemptAt: new Date().toISOString()
     };
 
     if (passed) {
-      user.progress.subtopics["sub-1-6"].completed = true;
-      user.progress.subtopics["sub-1-6"].unlocked = true;
+      const mod = COURSE_DATA.modules.find(m => m.number === moduleNumber);
+      const assessmentSub = mod ? mod.subtopics.find(s => s.isAssessment) : null;
+      if (assessmentSub && user.progress.subtopics[assessmentSub.id]) {
+        user.progress.subtopics[assessmentSub.id].completed = true;
+        user.progress.subtopics[assessmentSub.id].unlocked = true;
+      }
+
+      // Desbloqueia o primeiro subtópico do próximo módulo
+      const nextMod = COURSE_DATA.modules.find(m => m.number === moduleNumber + 1);
+      if (nextMod && nextMod.subtopics.length > 0) {
+        const firstNextId = nextMod.subtopics[0].id;
+        if (user.progress.subtopics[firstNextId]) {
+          user.progress.subtopics[firstNextId].unlocked = true;
+        }
+      }
     }
 
     this.saveProgress();
@@ -364,8 +413,12 @@ class AuthAndCourseState {
       total: questions.length,
       percentage,
       passed,
-      attempts: user.progress.module1Quiz.attempts
+      attempts: user.progress[quizKey].attempts
     };
+  }
+
+  submitModule1Quiz(answers) {
+    return this.submitModuleQuiz(1, answers);
   }
 
   // Pós-teste
@@ -420,14 +473,23 @@ class AuthAndCourseState {
     const user = this.getCurrentUser();
     if (!user) return 0;
 
-    let totalSteps = 7;
+    let totalSteps = 2; // preTest + postTest
     let completedSteps = 0;
 
     if (user.progress.preTest.completed) completedSteps++;
-    ["sub-1-1", "sub-1-2", "sub-1-3", "sub-1-4", "sub-1-5"].forEach(id => {
-      if (user.progress.subtopics[id]?.completed) completedSteps++;
+    if (user.progress.postTest.completed) completedSteps++;
+
+    COURSE_DATA.modules.forEach(mod => {
+      mod.subtopics.forEach(sub => {
+        totalSteps++;
+        if (sub.isAssessment) {
+          const quizState = this.getModuleQuizState(mod.number);
+          if (quizState && quizState.passed) completedSteps++;
+        } else if (user.progress.subtopics[sub.id]?.completed) {
+          completedSteps++;
+        }
+      });
     });
-    if (user.progress.module1Quiz.passed) completedSteps++;
 
     return Math.round((completedSteps / totalSteps) * 100);
   }
